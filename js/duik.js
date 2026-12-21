@@ -5,6 +5,8 @@ import { alleLeden } from './leden.js';
 import { deelnemerKaart } from './inschrijven.js';
 import { ploegenSamenvatting } from './ploegen.js';
 import { alleLocaties } from './locaties.js';
+import { deelDuikPdf } from './pdf.js';
+import { backupBlok } from './backup.js';
 import { ontbrekendNoodplan } from './locatieformaat.js';
 
 const DAGEN = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
@@ -64,6 +66,7 @@ export async function toonDuiken(scherm, app, { kiesVoorInschrijven = false } = 
     scherm.append(el('p', { class: 'klein-tekst' },
       `${los.length} inschrijving(en) van vóór deze versie horen nog bij geen duik. Open een duik om ze te koppelen.`));
   }
+  if (!kiesVoorInschrijven) scherm.append(backupBlok(app));
 }
 
 function lidKeuze(id, leden, waarde, leegTekst) {
@@ -207,6 +210,7 @@ export async function toonDuik(scherm, app) {
     el('div', { class: 'knoppenrij' },
       el('button', { class: 'knop', onclick: () => app.ga('briefing'), text: 'Briefing' }),
       el('button', { class: 'knop gevaar-vol', onclick: () => app.ga('noodplan'), text: 'Noodplan' })),
+    el('button', { class: 'knop tweede breed', onclick: () => deelDuikPdf(app), text: '📄 PDF delen (ploegen, briefing, noodplan)' }),
     !locatie ? el('p', { class: 'let-op', text: duik.locatieId ? 'De locatie van deze duik bestaat niet meer: kies een andere via "Duikgegevens wijzigen".'
       : 'Geen locatie met noodplan gekozen. Kies er een via "Duikgegevens wijzigen".' })
       : ontbreekt.length ? el('p', { class: 'let-op', text: 'Noodplan onvolledig: ' + ontbreekt.join(', ') }) : null,

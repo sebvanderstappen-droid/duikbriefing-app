@@ -3,7 +3,7 @@
 // fall back to the stored copy after a short wait or when offline.
 // Raise VERSIE when files are added to the list below.
 
-const VERSIE = 'duikbriefing-v4';
+const VERSIE = 'duikbriefing-v5';
 const BESTANDEN = [
   './',
   './index.html',
@@ -14,6 +14,11 @@ const BESTANDEN = [
   './js/locatieformaat.js',
   './js/briefing.js',
   './js/briefinginhoud.js',
+  './js/pdf.js',
+  './js/pdfinhoud.js',
+  './js/backup.js',
+  './js/backupformaat.js',
+  './lib/pdf-mini.js',
   './config/briefing.json',
   './locaties/_sjabloon.json',
   './js/ui.js',

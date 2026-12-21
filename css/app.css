@@ -285,3 +285,5 @@ body.sleept { cursor: grabbing; }
 .knop.bel { background: var(--rood); border-color: var(--rood); color: #fff; text-decoration: none; white-space: nowrap; }
 .taak { display: grid; grid-template-columns: 1fr 40%; gap: 8px; align-items: center; padding: 4px 0; }
 .badge.fout-badge { background: var(--rood); }
+.kaart-blok { border: 1px solid var(--rand); border-radius: 12px; padding: 10px 12px; }
+.kaart-blok summary { font-weight: 700; font-size: 17px; cursor: pointer; min-height: 32px; }

@@ -5,6 +5,7 @@ import { deelnemersVan, duikTitel } from './duik.js';
 import { alleLeden } from './leden.js';
 import { maakBriefing } from './briefinginhoud.js';
 import { ontbrekendNoodplan } from './locatieformaat.js';
+import { deelDuikPdf } from './pdf.js';
 
 let briefingCfg = null;
 async function laadCfg() {
@@ -16,7 +17,7 @@ async function laadCfg() {
   return briefingCfg;
 }
 
-async function laadAlles(app) {
+export async function laadAlles(app) {
   const duik = app.huidigeDuikId ? await opslag.haal('duiken', app.huidigeDuikId) : null;
   if (!duik) return null;
   const [cfg, deelnemers, leden, locatie] = await Promise.all([
@@ -88,7 +89,8 @@ export async function toonBriefing(scherm, app, { modus } = {}) {
           return blok;
         }))),
       el('p', { class: 'klein-tekst', text: 'Bronnen: NELOS Infomap Sportduiken 2026 (8.4 Briefing, p. 29) en NELOS-wiki Duikorganisatie Algemeen. Optionele items mag je zelf toevoegen.' }),
-      el('button', { class: 'knop gevaar-vol breed', text: 'Noodplan', onclick: () => app.ga('noodplan') }));
+      el('button', { class: 'knop gevaar-vol breed', text: 'Noodplan', onclick: () => app.ga('noodplan') }),
+      el('button', { class: 'knop tweede breed marge', text: '📄 PDF delen', onclick: () => deelDuikPdf(app) }));
     return;
   }
 

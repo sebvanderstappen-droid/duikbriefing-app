@@ -80,3 +80,21 @@ export async function vraagBlijvendeOpslag() {
     } catch (e) { /* not important */ }
   }
 }
+
+// Replace the full content of several stores in one transaction (back-up restore).
+// If anything fails, nothing is changed.
+export async function vervangAlles(inhoud) {
+  const db = await open();
+  const stores = Object.keys(inhoud);
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(stores, 'readwrite');
+    for (const s of stores) {
+      const os = tx.objectStore(s);
+      os.clear();
+      for (const obj of inhoud[s]) os.put(obj);
+    }
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => { console.error('[opslag] terugzetten mislukt', tx.error); reject(tx.error); };
+    tx.onabort = () => reject(tx.error || new Error('afgebroken'));
+  });
+}
