@@ -1,0 +1,28 @@
+{
+  "bron": "NELOS Infomap Sportduiken 2026, Opleidingen 1 Overzicht, p. 40-41",
+  "nagekeken": false,
+  "lucht": [
+    { "code": "1*D", "naam": "1* Duiker", "volgorde": 1 },
+    { "code": "2*D", "naam": "2* Duiker", "volgorde": 2 },
+    { "code": "3*D", "naam": "3* Duiker", "volgorde": 3 },
+    { "code": "4*D", "naam": "4* Duiker", "volgorde": 4 },
+    { "code": "AI", "naam": "Assistent-Instructeur", "volgorde": 5 },
+    { "code": "1*I", "naam": "1* Instructeur", "volgorde": 6 },
+    { "code": "2*I", "naam": "2* Instructeur", "volgorde": 7 },
+    { "code": "3*I", "naam": "3* Instructeur", "volgorde": 8 }
+  ],
+  "nitrox": [
+    { "code": "BND", "naam": "Basis-Nitrox-Duiker", "volgorde": 1 },
+    { "code": "GND", "naam": "Gevorderde-Nitrox-Duiker", "volgorde": 2 },
+    { "code": "NI", "naam": "Nitrox-Instructeur", "volgorde": 3 }
+  ],
+  "jeugd": [
+    { "code": "BD", "naam": "Bronzen Dolfijn", "volgorde": 1 },
+    { "code": "ZD", "naam": "Zilveren Dolfijn", "volgorde": 2 },
+    { "code": "GD", "naam": "Gouden Dolfijn", "volgorde": 3 }
+  ],
+  "extra": [
+    { "code": "geen", "naam": "Nog geen brevet (beginner)", "opmerking": "Geen NELOS-brevet; toegevoegd voor de app" },
+    { "code": "ander", "naam": "Ander brevet (niet-NELOS)", "opmerking": "Zie Infomap p. 18, 4.2 Ploegsamenstelling met andere brevetten" }
+  ]
+}

@@ -1,0 +1,77 @@
+// App start: load config, navigation between screens, service worker.
+import { el, leeg } from './ui.js';
+import { toonLeden } from './leden.js';
+import { toonInschrijven, toonIngeschreven } from './inschrijven.js';
+import { vraagBlijvendeOpslag } from './opslag.js';
+
+const schermen = {
+  leden: toonLeden,
+  inschrijven: toonInschrijven,
+  ingeschreven: toonIngeschreven,
+};
+
+async function laadJSON(pad) {
+  const r = await fetch(pad);
+  if (!r.ok) throw new Error(`Kan ${pad} niet laden (${r.status}).`);
+  try {
+    return await r.json();
+  } catch (e) {
+    throw new Error(`${pad} bevat een fout (geen geldige JSON): ${e.message}`);
+  }
+}
+
+const app = {
+  config: null,
+
+  async ga(naam, params = {}) {
+    const scherm = document.getElementById('scherm');
+    document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('actief', b.dataset.scherm === naam));
+    try {
+      await schermen[naam](scherm, app, params);
+    } catch (e) {
+      console.error('[app] scherm', naam, e);
+      leeg(scherm).append(el('p', { class: 'let-op', text: 'Er ging iets mis: ' + e.message }));
+    }
+  },
+
+  alleBrevetCodes() {
+    const b = app.config.brevetten;
+    return ['lucht', 'nitrox', 'jeugd', 'extra'].flatMap((g) => (b[g] || []).map((x) => x.code));
+  },
+
+  // Shows a list of problems after an import, in plain language
+  toonRapport(titel, regels, soort) {
+    const dlg = document.getElementById('rapport');
+    leeg(dlg).append(el('div', {},
+      el('h3', { text: titel }),
+      el('ul', { class: soort }, regels.slice(0, 50).map((r) => el('li', { text: r }))),
+      regels.length > 50 ? el('p', { text: `… en nog ${regels.length - 50} meldingen.` }) : null,
+      el('button', { class: 'knop', onclick: () => dlg.close(), text: 'OK' }),
+    ));
+    dlg.showModal();
+  },
+};
+
+async function start() {
+  try {
+    const [vragen, brevetten] = await Promise.all([laadJSON('config/vragen.json'), laadJSON('config/brevetten.json')]);
+    app.config = { vragen, brevetten };
+  } catch (e) {
+    console.error('[app] config', e);
+    document.getElementById('scherm').textContent = 'De app kan haar instellingen niet laden. ' + e.message;
+    return;
+  }
+
+  document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => app.ga(b.dataset.scherm)));
+  vraagBlijvendeOpslag();
+  app.ga('leden');
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(
+      () => console.log('[app] offline-modus actief'),
+      (e) => console.warn('[app] offline-modus niet beschikbaar:', e.message),
+    );
+  }
+}
+
+start();

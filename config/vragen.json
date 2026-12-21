@@ -1,0 +1,49 @@
+{
+  "uitleg": "Inschrijfvragen. Velden: id (uniek, geen spaties), label (tekst op het scherm), type (tekst, tekstvak, getal, datum, tel, janee, keuze, meerkeuze, brevet), verplicht (true/false), opties (bij keuze/meerkeuze), hulp (kleine uitleg), bewaarBijLid (true = de app onthoudt het antwoord bij het lid voor de volgende keer), toonAls (enkel tonen als een ander veld een bepaalde waarde heeft). Een vraag schrappen = het blok weghalen.",
+  "groepen": [
+    {
+      "titel": "Duiker",
+      "vragen": [
+        { "id": "brevet", "label": "Brevet", "type": "brevet", "verplicht": true, "bewaarBijLid": true },
+        { "id": "kandidaat", "label": "Kandidaat voor", "type": "brevet", "leegToegelaten": true, "hulp": "Leeg laten als hij/zij geen opleiding volgt", "bewaarBijLid": true },
+        { "id": "aantalDuiken", "label": "Aantal duiken", "type": "getal", "min": 0, "bewaarBijLid": true },
+        { "id": "laatsteDuik", "label": "Datum laatste duik", "type": "datum", "bewaarBijLid": true },
+        { "id": "nitrox", "label": "Nitroxbrevet", "type": "janee", "bewaarBijLid": true },
+        { "id": "mengsel", "label": "Gewenst mengsel", "type": "tekst", "hulp": "bv. Lucht, EAN32", "toonAls": { "veld": "nitrox", "waarde": "ja" } },
+        { "id": "volwassen", "label": "18 jaar of ouder", "type": "janee", "bewaarBijLid": true }
+      ]
+    },
+    {
+      "titel": "Papieren",
+      "vragen": [
+        { "id": "keuringTot", "label": "Medische keuring geldig tot", "type": "datum", "hulp": "Enkel de datum, geen medische details", "bewaarBijLid": true },
+        { "id": "lidkaartOk", "label": "NELOS-lidkaart en verzekering in orde", "type": "janee" }
+      ]
+    },
+    {
+      "titel": "Deze duik",
+      "vragen": [
+        { "id": "soortDuik", "label": "Wat wil je doen?", "type": "keuze", "opties": ["Gewone duik", "Opleidingsduik"] },
+        { "id": "proef", "label": "Welke proef?", "type": "tekst", "toonAls": { "veld": "soortDuik", "waarde": "Opleidingsduik" } },
+        { "id": "diepte", "label": "Gewenste diepte (m)", "type": "getal", "min": 0 }
+      ]
+    },
+    {
+      "titel": "Materiaal",
+      "vragen": [
+        { "id": "materiaal", "label": "Materiaal", "type": "keuze", "opties": ["Alles eigen", "Deels huur", "Alles huur"] },
+        { "id": "ontbreekt", "label": "Wat ontbreekt?", "type": "meerkeuze", "opties": ["Fles", "Lood", "Jacket", "Ademautomaat", "Duikpak", "Duikcomputer"], "toonAls": { "veld": "materiaal", "waarde": ["Deels huur", "Alles huur"] } }
+      ]
+    },
+    {
+      "titel": "Contact",
+      "vragen": [
+        { "id": "telefoon", "label": "Telefoon deelnemer", "type": "tel", "bewaarBijLid": true },
+        { "id": "noodNaam", "label": "Noodcontact: naam", "type": "tekst", "bewaarBijLid": true },
+        { "id": "noodTel", "label": "Noodcontact: telefoon", "type": "tel", "bewaarBijLid": true },
+        { "id": "carpool", "label": "Vervoer / carpool", "type": "tekst", "hulp": "Optioneel, bv. 'heb 2 plaatsen vrij'" },
+        { "id": "opmerking", "label": "Opmerking voor de duikleider", "type": "tekstvak" }
+      ]
+    }
+  ]
+}

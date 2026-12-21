@@ -1,0 +1,7 @@
+data/*
+!data/.gitkeep
+!data/LEESMIJ.txt
+.env
+# Bronnen (Infomap, presentaties) niet publiceren: enkel de leesmij gaat mee
+bronnen/*
+!bronnen/LEESMIJ.txt

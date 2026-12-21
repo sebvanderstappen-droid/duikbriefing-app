@@ -1,0 +1,1 @@
+Zet hier een voorbeeld van de ledenlijst als CSV (mag met nepnamen). Deze map gaat niet mee in git.
