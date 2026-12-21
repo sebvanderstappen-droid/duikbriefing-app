@@ -4,18 +4,20 @@ import { toonLeden } from './leden.js';
 import { toonInschrijven } from './inschrijven.js';
 import { toonDuiken, toonDuik } from './duik.js';
 import { toonWhatsApp } from './whatsapp-scherm.js';
+import { toonPloegen } from './ploegen.js';
 import { vraagBlijvendeOpslag } from './opslag.js';
 
 const schermen = {
   duiken: toonDuiken,
   duik: toonDuik,
   whatsapp: toonWhatsApp,
+  ploegen: toonPloegen,
   inschrijven: toonInschrijven,
   leden: toonLeden,
 };
 
 // Which nav button lights up for each screen
-const TAB = { duiken: 'duiken', duik: 'duiken', whatsapp: 'duiken', inschrijven: 'inschrijven', leden: 'leden' };
+const TAB = { duiken: 'duiken', duik: 'duiken', whatsapp: 'duiken', ploegen: 'duiken', inschrijven: 'inschrijven', leden: 'leden' };
 
 async function laadJSON(pad) {
   const r = await fetch(pad);
@@ -70,8 +72,9 @@ const app = {
 
 async function start() {
   try {
-    const [vragen, brevetten] = await Promise.all([laadJSON('config/vragen.json'), laadJSON('config/brevetten.json')]);
-    app.config = { vragen, brevetten };
+    const [vragen, brevetten, regels] = await Promise.all(
+      [laadJSON('config/vragen.json'), laadJSON('config/brevetten.json'), laadJSON('config/regels.json')]);
+    app.config = { vragen, brevetten, regels };
   } catch (e) {
     console.error('[app] config', e);
     document.getElementById('scherm').textContent = 'De app kan haar instellingen niet laden. ' + e.message;

@@ -3,6 +3,7 @@ import { el, leeg, voegToe, melding, bevestig, nieuwId, datumNL, vandaag } from 
 import * as opslag from './opslag.js';
 import { alleLeden } from './leden.js';
 import { deelnemerKaart } from './inschrijven.js';
+import { ploegenSamenvatting } from './ploegen.js';
 
 const DAGEN = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
 
@@ -153,6 +154,10 @@ export async function toonDuik(scherm, app) {
   }
 
   const aanvullen = deelnemers.filter((d) => d.onvolledig).length;
+  const s = ploegenSamenvatting(duik, deelnemers, app.config.regels);
+  const ploegTekst = !s.aantal ? 'Nog geen ploegen.'
+    : [`${s.aantal} ploeg(en)`, s.fout ? `${s.fout} niet toegelaten` : '', s.waarschuwing ? `${s.waarschuwing} nakijken` : '',
+      s.vrij ? `${s.vrij} nog niet ingedeeld` : ''].filter(Boolean).join(' · ');
 
   voegToe(scherm,
     el('button', { class: 'link terug', onclick: () => app.ga('duiken'), text: '‹ Alle duiken' }),
@@ -163,6 +168,8 @@ export async function toonDuik(scherm, app) {
     el('div', { class: 'knoppenrij' },
       el('button', { class: 'knop', onclick: () => app.ga('inschrijven'), text: '+ Inschrijven' }),
       el('button', { class: 'knop tweede', onclick: () => app.ga('whatsapp'), text: 'WhatsApp plakken' })),
+    el('button', { class: 'knop breed' + (s.fout ? ' gevaar-rand' : ''), onclick: () => app.ga('ploegen'), text: 'Ploegen maken' }),
+    el('p', { class: 'klein-tekst ploeg-stand' + (s.fout ? ' fout' : ''), text: ploegTekst }),
     el('button', { class: 'link', onclick: () => toonDuikFormulier(scherm, app, duik), text: 'Duikgegevens wijzigen' }),
     los.length ? el('p', { class: 'let-op' }, `${los.length} oudere inschrijving(en) horen bij geen duik. `,
       el('button', { class: 'link', onclick: koppelLos, text: 'Koppel ze aan deze duik' })) : null,

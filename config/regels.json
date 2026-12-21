@@ -1,0 +1,150 @@
+{
+  "uitleg": "NELOS-regels voor ploegsamenstelling en diepte. De controle zelf staat in js/regels.js (per id). Hier pas je tekst, bron, ernst (fout of waarschuwing) en 'nagekeken' aan. Zet 'nagekeken' op true als je de regel tegen de Infomap hebt gecontroleerd.",
+  "bronDocument": "NELOS Infomap Sportduiken 2026 (v2026-01)",
+  "regels": [
+    {
+      "id": "ploeg-min-2",
+      "tekst": "Een duikploeg bestaat uit minstens twee duikers.",
+      "voorwaarde": "Aantal duikers in de ploeg is 2 of meer.",
+      "bron": "Infomap 2026, p. 15, 4 Ploegsamenstelling",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "duikleider-aangeduid",
+      "tekst": "Eén duiker van de ploeg vervult de rol van duikleider.",
+      "voorwaarde": "De ploeg heeft een aangeduide duikleider.",
+      "bron": "Infomap 2026, p. 15, 4 Ploegsamenstelling",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "leider-instructeur",
+      "tekst": "Instructeur als duikleider: overige duikers minstens kandidaat 1*D.",
+      "voorwaarde": "Duikleider 1*I, 2*I of 3*I: elke andere duiker is minstens kandidaat 1*D.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "leider-ai",
+      "tekst": "AI als duikleider: overige duikers minstens kandidaat 1*D; een kandidaat 1*D heeft minstens 2 duiken.",
+      "voorwaarde": "Duikleider AI: elke andere duiker is minstens kandidaat 1*D, en een kandidaat 1*D heeft 2 of meer duiken.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "leider-4d",
+      "tekst": "4*D als duikleider: overige duikers minstens 1*D.",
+      "voorwaarde": "Duikleider 4*D: elke andere duiker is minstens 1*D.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "leider-3d",
+      "tekst": "3*D als duikleider: overige duikers minstens 2*D, of één 1*D met minstens 15 duiken die de enige 1*D in de ploeg is.",
+      "voorwaarde": "Duikleider 3*D: alle anderen 2*D of hoger, of precies één 1*D met 15 of meer duiken.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "leider-2d",
+      "tekst": "2*D als duikleider: overige duikers minstens 3*D, of één 2*D (slechts 2 duikers, beiden minstens 18 jaar).",
+      "voorwaarde": "Duikleider 2*D: alle anderen 3*D of hoger, of de ploeg is 2*D + 2*D met twee volwassenen.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "2d-2d-voorwaarden",
+      "tekst": "2*D + 2*D: geen bijzondere duiken, geen decompressieduiken, maximum 20 m, duikleider bekend met de duikplaats.",
+      "voorwaarde": "Ploeg van twee 2*D: de duikleider bevestigt zelf deze voorwaarden.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "waarschuwing",
+      "nagekeken": false
+    },
+    {
+      "id": "2d-2d-instructeur-beslist",
+      "tekst": "2*D + 2*D: er is een instructeur aanwezig; die bepaalt of ze samen mogen duiken.",
+      "voorwaarde": "Ploeg van twee 2*D en er is een instructeur (1*I, 2*I of 3*I) ingeschreven voor deze duik.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "waarschuwing",
+      "nagekeken": false
+    },
+    {
+      "id": "2d-2d-50-duiken",
+      "tekst": "2*D + 2*D zonder instructeur ter plaatse: elk minstens 50 duiken.",
+      "voorwaarde": "Ploeg van twee 2*D, geen instructeur ingeschreven voor deze duik: beide duikers hebben 50 of meer duiken.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "leider-1d",
+      "tekst": "1*D als duikleider: overige duikers minstens AI, enkel voor (oefen)duikleidingen 2*D.",
+      "voorwaarde": "Duikleider 1*D: alle anderen AI of hoger, en de duikleider is kandidaat 2*D.",
+      "bron": "Infomap 2026, p. 16, 4.1.1 Ploegsamenstelling luchtduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "andere-verboden",
+      "tekst": "Alle andere ploegsamenstellingen zijn uitdrukkelijk verboden.",
+      "voorwaarde": "De duikleider heeft een brevet uit de tabel p. 16 (1*D of hoger).",
+      "bron": "Infomap 2026, p. 15, 4 Ploegsamenstelling",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "diepte-max",
+      "tekst": "De duikdiepte is beperkt tot de maximale diepte van de laagst gebrevetteerde duiker van de ploeg.",
+      "voorwaarde": "Geplande diepte <= kleinste maximum: kand. 1*D 15 m, 1*D 20 m, 2*D 30 m (20 m bij ploeg 2*D + 2*D), 3*D 40 m (60 m indien op CMAS-kaart), 4*D 60 m, AI zoals hun 3*D/4*D, instructeur 60 m.",
+      "bron": "Infomap 2026, p. 25, 7.1 Duikdiepte bij luchtduiken en p. 27, 8.1.1",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "nitrox-brevet",
+      "tekst": "Wie met nitrox duikt, heeft een NELOS-nitroxbrevet.",
+      "voorwaarde": "Elke duiker met een nitroxmengsel heeft 'Nitroxbrevet: ja'.",
+      "bron": "Infomap 2026, p. 16, 4.1.2 Ploegsamenstelling nitroxduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "nitrox-gemengd-leider",
+      "tekst": "Gemengde ploeg (nitrox en lucht): de duikleider heeft een nitroxbrevet, tenzij een Nitrox-Instructeur ter plaatse dit toelaat en zelf het mengsel controleert.",
+      "voorwaarde": "Als in de ploeg zowel nitrox als lucht gedoken wordt, heeft de duikleider 'Nitroxbrevet: ja'. Uitzondering via NI: bewust negeren met een notitie.",
+      "bron": "Infomap 2026, p. 16, 4.1.2 Ploegsamenstelling nitroxduiken",
+      "ernst": "fout",
+      "nagekeken": false
+    },
+    {
+      "id": "zelf-nakijken-jeugd",
+      "tekst": "Jeugdduiker in de ploeg: niet automatisch gecontroleerd. Kijk zelf de tabellen na.",
+      "voorwaarde": "Een duiker heeft een jeugdbrevet (Dolfijn).",
+      "bron": "Infomap 2026, p. 17, 4.1.4 en p. 26, 7.3",
+      "ernst": "waarschuwing",
+      "nagekeken": false
+    },
+    {
+      "id": "zelf-nakijken-ander-brevet",
+      "tekst": "Duiker met een ander brevet dan NELOS of zonder gekend brevet: niet automatisch gecontroleerd. De gelijkwaardigheid moet aangetoond zijn.",
+      "voorwaarde": "Een duiker heeft brevet 'ander' of geen ingevuld brevet.",
+      "bron": "Infomap 2026, p. 18, 4.2 Ploegsamenstelling met andere brevetten dan NELOS",
+      "ernst": "waarschuwing",
+      "nagekeken": false
+    },
+    {
+      "id": "zelf-nakijken-opleiding",
+      "tekst": "Opleidingsduik in de ploeg: controleer zelf de vereisten voor deze proef of duikleiding.",
+      "voorwaarde": "Een duiker heeft 'Opleidingsduik' gekozen bij de inschrijving.",
+      "bron": "Infomap 2026, p. 61-66, 2.5 Openwater",
+      "ernst": "waarschuwing",
+      "nagekeken": false
+    }
+  ]
+}

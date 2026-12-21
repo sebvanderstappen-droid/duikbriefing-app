@@ -4,7 +4,7 @@ import * as opslag from './opslag.js';
 import { importeerLeden, sjabloonCSV } from './csv.js';
 import { maakFormulier } from './formulier.js';
 
-const JA_NEE_VELDEN = ['nitrox', 'volwassen'];
+const JA_NEE_VELDEN = ['nitrox', 'volwassen', 'mag60'];
 
 // Member object -> form values
 export function lidNaarWaarden(lid) {
@@ -156,7 +156,9 @@ export async function toonLidFormulier(scherm, app, lid) {
   leeg(scherm);
   const velden = bewaarVelden(app.config);
   const groepen = app.config.vragen.groepen
-    .map((g) => ({ titel: g.titel, vragen: g.vragen.filter((v) => v.bewaarBijLid).map((v) => ({ ...v, toonAls: null })) }));
+    .map((g) => ({ titel: g.titel, vragen: g.vragen.filter((v) => v.bewaarBijLid)
+      // keep "show if" only when the other question is also on the member form
+      .map((v) => ({ ...v, toonAls: v.toonAls && velden.includes(v.toonAls.veld) ? v.toonAls : null })) }));
   groepen.unshift({ titel: 'Lid', vragen: [{ id: 'naam', label: 'Naam', type: 'tekst', verplicht: true }] });
 
   const form = maakFormulier(groepen, lid ? lidNaarWaarden(lid) : {}, app.config.brevetten);

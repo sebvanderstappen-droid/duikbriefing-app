@@ -5,6 +5,7 @@
       "titel": "Duiker",
       "vragen": [
         { "id": "brevet", "label": "Brevet", "type": "brevet", "verplicht": true, "bewaarBijLid": true },
+        { "id": "mag60", "label": "60 m toegelaten", "type": "janee", "hulp": "Ja bij een 3*D met 60 m op de CMAS-kaart, of een AI met 4*D (Infomap p. 25). Anders 40 m.", "toonAls": { "veld": "brevet", "waarde": ["3*D", "AI"] }, "bewaarBijLid": true },
         { "id": "kandidaat", "label": "Kandidaat voor", "type": "brevet", "leegToegelaten": true, "hulp": "Leeg laten als hij/zij geen opleiding volgt", "bewaarBijLid": true },
         { "id": "aantalDuiken", "label": "Aantal duiken", "type": "getal", "min": 0, "bewaarBijLid": true },
         { "id": "laatsteDuik", "label": "Datum laatste duik", "type": "datum", "bewaarBijLid": true },
