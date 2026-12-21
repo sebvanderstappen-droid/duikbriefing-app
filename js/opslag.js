@@ -1,7 +1,7 @@
 // IndexedDB storage. Everything stays on the device; nothing is sent anywhere.
 
 const DB_NAAM = 'duikbriefing';
-const DB_VERSIE = 1;
+const DB_VERSIE = 2;
 let dbBelofte = null;
 
 function open() {
@@ -12,8 +12,14 @@ function open() {
       const db = req.result;
       if (!db.objectStoreNames.contains('leden')) db.createObjectStore('leden', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('inschrijvingen')) db.createObjectStore('inschrijvingen', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('duiken')) db.createObjectStore('duiken', { keyPath: 'id' });
     };
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => {
+      // A newer version of the app (other tab) needs the database: let go of it.
+      req.result.onversionchange = () => req.result.close();
+      resolve(req.result);
+    };
+    req.onblocked = () => console.warn('[opslag] sluit andere vensters van de app om de opslag bij te werken');
     req.onerror = () => {
       console.error('[opslag] database openen mislukt', req.error);
       reject(req.error);

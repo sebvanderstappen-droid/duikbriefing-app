@@ -33,6 +33,12 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end('Niet gevonden');
   }
+}).on('error', (e) => {
+  if (e.code === 'EADDRINUSE') {
+    console.log(`\nPoort ${POORT} is al in gebruik: draait de app al in een ander venster?`);
+    console.log(`Open dan gewoon http://localhost:${POORT}, of sluit het andere venster en probeer opnieuw.\n`);
+  } else console.log('\nDe server kon niet starten: ' + e.message + '\n');
+  process.exitCode = 1;
 }).listen(POORT, '0.0.0.0', () => {
   console.log('\nDuikbriefing draait. Laat dit venster open; sluit het om te stoppen.\n');
   console.log(`  Op deze pc:      http://localhost:${POORT}`);

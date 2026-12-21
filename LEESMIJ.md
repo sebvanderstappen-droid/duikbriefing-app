@@ -10,9 +10,9 @@ Laat het zwarte venster open zolang je test.
 Open op de telefoon in Chrome het adres dat `start-app.cmd` toont bij "Op je telefoon".
 Zo kan je alles testen, behalve installeren en offline (daarvoor is HTTPS nodig: GitHub Pages).
 
-## Tests van de CSV-import
+## Tests (CSV-import en WhatsApp-herkenning)
 ```
-node --test tests/csv.test.mjs
+node --test tests/*.test.mjs
 ```
 
 ## Instellingen zonder code
