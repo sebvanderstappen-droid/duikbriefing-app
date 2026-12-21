@@ -3,10 +3,38 @@
 // The app advises; the dive leader decides and can ignore a finding with a note.
 
 // Rank of an air-diving brevet. Kandidaat 1*D (no brevet yet) = 0.5.
+// AI is an extra on top of 3*D or 4*D (Infomap p. 150, p. 25): rank 5 when d.ai is set.
+// Brevet "AI" on its own is the old way of storing it (before the AI checkbox) and still works.
 const RANG = { '1*D': 1, '2*D': 2, '3*D': 3, '4*D': 4, AI: 5, '1*I': 6, '2*I': 6, '3*I': 6 };
 const JEUGD = ['BD', 'ZD', 'GD'];
+const NITROX_BREVETTEN = ['BND', 'GND', 'NI', 'nitrox'];
+const AI_BASIS = ['3*D', '4*D'];
+
+export function isAI(a) {
+  return a.brevet === 'AI' || ((a.ai === 'ja' || a.ai === true) && AI_BASIS.includes(a.brevet));
+}
+
+// Nitrox brevet from the extra brevets; old data ("nitrox: ja", never edited since) still counts
+export function heeftNitroxBrevet(a) {
+  if (Array.isArray(a.extraBrevetten)) return a.extraBrevetten.some((c) => NITROX_BREVETTEN.includes(c));
+  return a.nitrox === 'ja' || a.nitrox === true;
+}
+
+// Short label for badges: "AI" for an AI, else the brevet code
+export function brevetKort(a) {
+  return isAI(a) ? 'AI' : a.brevet || '';
+}
+
+// Longer text: "AI (3*D)", "3*D", plus extra brevets
+export function brevetLang(a) {
+  const hoofd = a.brevet === 'AI' ? 'AI' : isAI(a) ? `AI (${a.brevet})` : a.brevet || '';
+  const extra = Array.isArray(a.extraBrevetten) ? a.extraBrevetten.filter((c) => c !== 'nitrox') : [];
+  if (heeftNitroxBrevet(a) && !extra.some((c) => NITROX_BREVETTEN.includes(c))) extra.unshift('nitrox');
+  return [hoofd, ...extra].filter(Boolean).join(', ');
+}
 
 export function rang(d) {
+  if (d.ai && RANG[d.brevet] >= 3 && RANG[d.brevet] <= 4) return 5;
   if (RANG[d.brevet] !== undefined) return RANG[d.brevet];
   if ((d.brevet === '' || d.brevet === 'geen') && d.kandidaat === '1*D') return 0.5;
   return null; // youth, other organisation, or unknown: not checked automatically
@@ -31,7 +59,8 @@ export function maakDuiker(ins) {
     kandidaat: a.kandidaat || '',
     aantalDuiken: Number.isFinite(getal) ? getal : null,
     volwassen: a.volwassen === 'ja' ? true : a.volwassen === 'nee' ? false : null,
-    nitroxBrevet: a.nitrox === 'ja',
+    ai: isAI(a),
+    nitroxBrevet: heeftNitroxBrevet(a),
     nitroxMengsel: gebruiktNitrox(a.mengsel),
     mag60: a.mag60 === 'ja',
     opleiding: a.soortDuik === 'Opleidingsduik',
@@ -53,14 +82,17 @@ function maxDiepteVan(d, tweeTweesterren) {
     case 2: return tweeTweesterren ? 20 : 30;
     case 3: return d.mag60 ? 60 : 40;
     case 4: return 60;
-    case 5: return d.mag60 ? 60 : 40;
+    case 5: // AI: the depth of their 3*D or 4*D (Infomap p. 25)
+      if (d.brevet === '4*D') return 60;
+      return d.mag60 ? 60 : 40;
     case 6: return 60;
     default: return null;
   }
 }
 
 const namen = (lijst) => lijst.map((d) => d.naam).join(', ');
-const brevetTekst = (d) => (rang(d) === 0.5 ? 'kandidaat 1*D' : d.brevet || 'geen brevet');
+const brevetTekst = (d) => (rang(d) === 0.5 ? 'kandidaat 1*D'
+  : d.ai && d.brevet !== 'AI' ? `AI met ${d.brevet}` : d.brevet || 'geen brevet');
 
 // ploeg: { leden: [ids], duikleider: id, diepte: number|null, negeer: { regelId: note } }
 // duikers: { id: duiker }  context: { instructeurAanwezig }  regels: config/regels.json

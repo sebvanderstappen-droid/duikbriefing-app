@@ -4,6 +4,7 @@ import * as opslag from './opslag.js';
 import { maakFormulier } from './formulier.js';
 import { alleLeden, zoekLid, lidNaarWaarden, waardenNaarLid, bewaarVelden } from './leden.js';
 import { duikTitel, deelnemersVan, toonDuiken } from './duik.js';
+import { brevetKort, brevetLang } from './regels.js';
 
 // Step 1: which dive? Step 2: who? Step 3: the form.
 export async function toonInschrijven(scherm, app, { lidId, inschrijvingId } = {}) {
@@ -47,7 +48,7 @@ export async function toonInschrijven(scherm, app, { lidId, inschrijvingId } = {
       const al = bestaande(lid);
       lijst.append(el('li', { class: 'kaart' + (al ? ' gekozen' : '') },
         el('button', { class: 'kaart-hoofd', onclick: () => kiesLid(lid) },
-          el('span', { class: 'badge' + (lid.brevet ? '' : ' leeg'), text: lid.brevet || '?' }),
+          el('span', { class: 'badge' + (lid.brevet ? '' : ' leeg'), text: brevetKort(lid) || '?' }),
           el('span', { class: 'kaart-tekst' }, el('strong', { text: lid.naam }),
             al ? el('small', { text: '✔ al ingeschreven' }) : null))));
     }
@@ -153,12 +154,13 @@ function aandachtspunten(ins) {
 // One participant in the list of a dive
 export function deelnemerKaart(ins, app) {
   const a = ins.antwoorden || {};
-  const info = [a.brevet, a.kandidaat ? 'kand. ' + a.kandidaat : '', a.soortDuik === 'Opleidingsduik' ? 'opleiding' + (a.proef ? ': ' + a.proef : '') : '',
-    a.diepte ? a.diepte + ' m' : '', a.nitrox === 'ja' ? (a.mengsel || 'nitrox') : ''].filter(Boolean).join(' · ');
+  const mengsel = a.mengsel && !/^(lucht|air)$/i.test(a.mengsel.trim()) ? a.mengsel : '';
+  const info = [brevetLang(a), a.kandidaat ? 'kand. ' + a.kandidaat : '', a.soortDuik === 'Opleidingsduik' ? 'opleiding' + (a.proef ? ': ' + a.proef : '') : '',
+    a.diepte ? a.diepte + ' m' : '', mengsel].filter(Boolean).join(' · ');
   const punten = aandachtspunten(ins);
   return el('li', { class: 'kaart' },
     el('button', { class: 'kaart-hoofd', onclick: () => app.ga('inschrijven', { inschrijvingId: ins.id }) },
-      el('span', { class: 'badge' + (a.brevet ? '' : ' leeg'), text: a.brevet || '?' }),
+      el('span', { class: 'badge' + (a.brevet ? '' : ' leeg'), text: brevetKort(a) || '?' }),
       el('span', { class: 'kaart-tekst' },
         el('strong', { text: ins.naam + (ins.lidId ? '' : '  (geen lid)') }),
         info ? el('small', { text: info }) : null,

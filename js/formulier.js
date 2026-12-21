@@ -4,7 +4,7 @@ import { el } from './ui.js';
 let teller = 0;
 
 function brevetOpties(brevetten, groepen, leegTekst) {
-  const namen = { lucht: 'Luchtduiken', nitrox: 'Nitrox', jeugd: 'Jeugd', extra: 'Andere' };
+  const namen = { lucht: 'Luchtduiken', ai: 'Assistent-Instructeur', jeugd: 'Jeugd', extra: 'Andere' };
   const opties = [el('option', { value: '', text: leegTekst })];
   for (const g of groepen) {
     const lijst = brevetten[g] || [];
@@ -56,6 +56,26 @@ function maakVeld(vraag, waarde, brevetten) {
       invoer = el('div', { class: 'keuze' }, knoppen);
       label.removeAttribute('for');
       lees = () => (invoer.querySelector('input:checked') || {}).value || '';
+      break;
+    }
+    case 'extraBrevetten': {
+      // Grouped checkboxes from config/brevetten.json; groups with a choice start open
+      const gekozen = Array.isArray(waarde) ? waarde : [];
+      const groepen = (brevetten.extraBrevetten || []).map((g, gi) => {
+        const vakjes = g.lijst.map((b, i) => {
+          const c = el('input', { type: 'checkbox', value: b.code, id: `${id}-${gi}-${i}` });
+          if (gekozen.includes(b.code)) c.checked = true;
+          return el('div', { class: 'vinkje klein' }, c, el('label', { for: `${id}-${gi}-${i}`, text: `${b.code}  (${b.naam})` }));
+        });
+        return el('details', { class: 'brevetgroep', open: g.lijst.some((b) => gekozen.includes(b.code)) },
+          el('summary', { text: g.groep }), vakjes);
+      });
+      const bekend = new Set((brevetten.extraBrevetten || []).flatMap((g) => g.lijst.map((b) => b.code)));
+      const onbekend = gekozen.filter((c) => !bekend.has(c));
+      invoer = el('div', { class: 'extra-brevetten' }, groepen,
+        onbekend.length ? el('p', { class: 'hulp', text: 'Onbekende code(s) blijven bewaard: ' + onbekend.join(', ') }) : null);
+      label.removeAttribute('for');
+      lees = () => [...invoer.querySelectorAll('input:checked')].map((c) => c.value).concat(onbekend);
       break;
     }
     case 'meerkeuze': {
@@ -122,9 +142,10 @@ export function maakFormulier(groepen, waarden, brevetten) {
     for (const { vraag, blok } of Object.values(velden)) {
       if (!vraag.toonAls) continue;
       const ander = velden[vraag.toonAls.veld];
-      const huidig = ander ? ander.lees() : '';
+      const huidig = ander && !ander.blok.hidden ? ander.lees() : '';
       const gewenst = [].concat(vraag.toonAls.waarde);
-      blok.hidden = !gewenst.includes(huidig);
+      // A list answer (checkboxes) matches when one of its values is wanted
+      blok.hidden = Array.isArray(huidig) ? !huidig.some((w) => gewenst.includes(w)) : !gewenst.includes(huidig);
     }
   }
   node.addEventListener('change', werkZichtbaarheidBij);
@@ -133,7 +154,7 @@ export function maakFormulier(groepen, waarden, brevetten) {
   function lees() {
     const uit = {};
     for (const [id, v] of Object.entries(velden)) {
-      uit[id] = v.blok.hidden ? (v.vraag.type === 'meerkeuze' ? [] : '') : v.lees();
+      uit[id] = v.blok.hidden ? (['meerkeuze', 'extraBrevetten'].includes(v.vraag.type) ? [] : '') : v.lees();
     }
     return uit;
   }

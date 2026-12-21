@@ -3,7 +3,7 @@
 // fall back to the stored copy after a short wait or when offline.
 // Raise VERSIE when files are added to the list below.
 
-const VERSIE = 'duikbriefing-v5';
+const VERSIE = 'duikbriefing-v6';
 const BESTANDEN = [
   './',
   './index.html',

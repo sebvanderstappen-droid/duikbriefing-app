@@ -2,6 +2,7 @@
 // Privacy: only name, brevet and depth of participants. No phone numbers, emergency contacts or medical dates.
 import { PdfDoc } from '../lib/pdf-mini.js';
 import { maakBriefing } from './briefinginhoud.js';
+import { isAI } from './regels.js';
 
 const ROOD = [179, 38, 30];
 const GRIJS = [90, 90, 90];
@@ -20,7 +21,8 @@ export function bestandsnaam(duik) {
 
 function naamMetBrevet(ins) {
   const a = ins.antwoorden || {};
-  const brevet = [a.brevet, a.kandidaat ? 'k' + a.kandidaat : ''].filter(Boolean).join(', ');
+  const hoofd = a.brevet === 'AI' ? 'AI' : isAI(a) ? `AI, ${a.brevet}` : a.brevet;
+  const brevet = [hoofd, a.kandidaat ? 'k' + a.kandidaat : ''].filter(Boolean).join(', ');
   return brevet ? `${ins.naam} (${brevet})` : ins.naam;
 }
 

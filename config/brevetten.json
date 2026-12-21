@@ -1,20 +1,18 @@
 {
-  "bron": "NELOS Infomap Sportduiken 2026, Opleidingen 1 Overzicht, p. 40-41",
+  "bron": "NELOS Infomap Sportduiken 2026, Opleidingen 1 Overzicht, p. 40-42; afkortingen p. 11-12",
   "nagekeken": false,
   "lucht": [
     { "code": "1*D", "naam": "1* Duiker", "volgorde": 1 },
     { "code": "2*D", "naam": "2* Duiker", "volgorde": 2 },
     { "code": "3*D", "naam": "3* Duiker", "volgorde": 3 },
     { "code": "4*D", "naam": "4* Duiker", "volgorde": 4 },
-    { "code": "AI", "naam": "Assistent-Instructeur", "volgorde": 5 },
     { "code": "1*I", "naam": "1* Instructeur", "volgorde": 6 },
     { "code": "2*I", "naam": "2* Instructeur", "volgorde": 7 },
     { "code": "3*I", "naam": "3* Instructeur", "volgorde": 8 }
   ],
-  "nitrox": [
-    { "code": "BND", "naam": "Basis-Nitrox-Duiker", "volgorde": 1 },
-    { "code": "GND", "naam": "Gevorderde-Nitrox-Duiker", "volgorde": 2 },
-    { "code": "NI", "naam": "Nitrox-Instructeur", "volgorde": 3 }
+  "ai": [
+    { "code": "AI", "naam": "Assistent-Instructeur", "volgorde": 5, "basis": ["3*D", "4*D"],
+      "opmerking": "Extra bovenop 3*D of 4*D. Diepte: die van hun 3*D of 4*D (p. 25). Bevoegdheden p. 150." }
   ],
   "jeugd": [
     { "code": "BD", "naam": "Bronzen Dolfijn", "volgorde": 1 },
@@ -24,5 +22,59 @@
   "extra": [
     { "code": "geen", "naam": "Nog geen brevet (beginner)", "opmerking": "Geen NELOS-brevet; toegevoegd voor de app" },
     { "code": "ander", "naam": "Ander brevet (niet-NELOS)", "opmerking": "Zie Infomap p. 18, 4.2 Ploegsamenstelling met andere brevetten" }
+  ],
+  "extraBrevetten": [
+    { "groep": "Nitrox", "nitrox": true, "lijst": [
+      { "code": "BND", "naam": "Basis-Nitrox-Duiker" },
+      { "code": "GND", "naam": "Gevorderde-Nitrox-Duiker" },
+      { "code": "NI", "naam": "Nitrox-Instructeur" },
+      { "code": "nitrox", "naam": "Nitroxbrevet, niveau niet gekend", "opmerking": "Geen NELOS-code; voor leden die vroeger 'nitrox: ja' hadden. Vervang door BND, GND of NI." }
+    ] },
+    { "groep": "Technisch duiken", "lijst": [
+      { "code": "ERD", "naam": "Extended Range Duiker" },
+      { "code": "NTD", "naam": "Normoxic Trimix-Duiker" },
+      { "code": "ATD", "naam": "Advanced Trimix-Duiker" },
+      { "code": "ERI", "naam": "Extended Range Instructeur" },
+      { "code": "NTI", "naam": "Normoxic Trimix-Instructeur" },
+      { "code": "ATI", "naam": "Advanced Trimix-Instructeur" }
+    ] },
+    { "groep": "Rebreather (CCR)", "lijst": [
+      { "code": "CCR-D-A", "naam": "CCR Duiker – Diluent Air" },
+      { "code": "CCR-D-NTx", "naam": "CCR Duiker – Diluent Normoxic trimix" },
+      { "code": "CCR-D-Tx", "naam": "CCR Duiker – Diluent trimix" },
+      { "code": "CCR-I-A", "naam": "CCR Instructeur – Diluent Air" },
+      { "code": "CCR-I-NTx", "naam": "CCR Instructeur – Diluent Normoxic trimix" },
+      { "code": "CCR-I-Tx", "naam": "CCR Instructeur – Diluent trimix" }
+    ] },
+    { "groep": "Sidemount", "lijst": [
+      { "code": "TSMD", "naam": "Technisch Sidemountduiker" },
+      { "code": "SMI", "naam": "Sidemount-Instructeur" },
+      { "code": "SMIT", "naam": "Sidemount-Instructeur-Trainer" }
+    ] },
+    { "groep": "Scooter", "lijst": [
+      { "code": "TSD", "naam": "Technisch Scooterduiker" },
+      { "code": "SI", "naam": "Scooter-Instructeur" },
+      { "code": "SIT", "naam": "Scooter-Instructeur-Trainer" }
+    ] },
+    { "groep": "Jeugdduiken (begeleiding)", "lijst": [
+      { "code": "BJOW", "naam": "Begeleider Jeugdduiken Open Water" },
+      { "code": "BJD", "naam": "Begeleider Jeugdduiken" },
+      { "code": "JIN", "naam": "Instructeur Jeugdduiken" },
+      { "code": "JEV", "naam": "Instructeur-Evaluator Jeugdduiken" }
+    ] },
+    { "groep": "Duiken met Speciale Noden", "lijst": [
+      { "code": "SND-L1", "naam": "Duiker met Speciale Noden: Level 1" },
+      { "code": "SND-L2", "naam": "Duiker met Speciale Noden: Level 2" },
+      { "code": "B-SND", "naam": "Begeleider Duiker met Speciale Noden" },
+      { "code": "A-SND", "naam": "Special Needs Diver Assistant (CMAS-naam)" },
+      { "code": "I-SND", "naam": "Instructeur Duiker met Speciale Noden" }
+    ] },
+    { "groep": "Compressor en blender", "lijst": [
+      { "code": "COMP-OP", "naam": "Compressor Operator" },
+      { "code": "COMP-I", "naam": "Compressor Operator Instructeur" },
+      { "code": "NB", "naam": "Nitrox Blender" },
+      { "code": "TB", "naam": "Trimix Blender" },
+      { "code": "BI", "naam": "Trimix Blender-Instructeur" }
+    ] }
   ]
 }

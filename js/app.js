@@ -60,7 +60,7 @@ const app = {
 
   alleBrevetCodes() {
     const b = app.config.brevetten;
-    return ['lucht', 'nitrox', 'jeugd', 'extra'].flatMap((g) => (b[g] || []).map((x) => x.code));
+    return ['lucht', 'ai', 'jeugd', 'extra'].flatMap((g) => (b[g] || []).map((x) => x.code));
   },
 
   // Shows a list of problems after an import, in plain language

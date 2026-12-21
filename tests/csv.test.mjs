@@ -66,3 +66,16 @@ test('datums en ja/nee', () => {
   assert.equal(leesJaNee('GND'), true);
   assert.equal(leesJaNee('misschien'), null);
 });
+
+test('CSV: AI wordt een vinkje, nitroxkolom wordt extra brevet', async () => {
+  const { importeerLeden } = await import('../js/csv.js');
+  const tekst = 'naam;brevet;nitrox\nAn;AI;GND\nBart;3*D;ja\nCis;2*D;nee';
+  const r = importeerLeden(tekst, ['1*D', '2*D', '3*D', '4*D', 'AI', '1*I', '2*I', '3*I', 'geen', 'ander']);
+  const [an, bart, cis] = r.leden;
+  assert.equal(an.brevet, '');
+  assert.equal(an.ai, true);
+  assert.deepEqual(an.extraBrevetten, ['GND']);
+  assert.match(r.waarschuwingen.join(' '), /AI is een extra/);
+  assert.deepEqual(bart.extraBrevetten, ['nitrox']);
+  assert.deepEqual(cis.extraBrevetten, []);
+});

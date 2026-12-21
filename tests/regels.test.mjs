@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { controleerPloeg, kiesDuikleider, gebruiktNitrox, maakDuiker } from '../js/regels.js';
+import { controleerPloeg, kiesDuikleider, gebruiktNitrox, maakDuiker, rang, isAI, heeftNitroxBrevet, brevetKort, brevetLang } from '../js/regels.js';
 
 const REGELS = JSON.parse(readFileSync(new URL('../config/regels.json', import.meta.url), 'utf8'));
 console.log = () => {}; // keep test output readable
@@ -21,6 +21,7 @@ function d(brevet, extra = {}) {
     nitroxBrevet: extra.nitroxBrevet ?? false,
     nitroxMengsel: extra.nitrox ?? false,
     mag60: extra.mag60 ?? false,
+    ai: extra.ai ?? false,
     opleiding: extra.opleiding ?? false,
   };
 }
@@ -193,4 +194,50 @@ test('inschrijving wordt duiker', () => {
   assert.equal(x.aantalDuiken, 12);
   assert.equal(x.volwassen, true);
   assert.equal(x.nitroxMengsel, false);
+});
+
+// ---- AI as extra on 3*D or 4*D (Infomap p. 150 and p. 25) ----
+const ins = (antwoorden) => ({ id: 'i', naam: 'Test', antwoorden: { aantalDuiken: 100, volwassen: 'ja', ...antwoorden } });
+
+test('AI is een extra op 3*D of 4*D: rang AI, diepte van het basisbrevet (p. 25)', () => {
+  const ai3 = maakDuiker(ins({ brevet: '3*D', ai: 'ja' }));
+  const ai4 = maakDuiker(ins({ brevet: '4*D', ai: 'ja' }));
+  assert.equal(rang(ai3), 5);
+  assert.equal(rang(ai4), 5);
+  assert.equal(check([ai4, d('4*D')]).maxDiepte, 60);
+  assert.equal(check([ai3, d('4*D')]).maxDiepte, 40);
+  assert.equal(check([maakDuiker(ins({ brevet: '3*D', ai: 'ja', mag60: 'ja' })), d('4*D')]).maxDiepte, 60);
+});
+
+test('AI-vinkje telt niet bij een ander brevet dan 3*D of 4*D', () => {
+  assert.equal(isAI({ brevet: '2*D', ai: 'ja' }), false);
+  assert.equal(rang(maakDuiker(ins({ brevet: '2*D', ai: 'ja' }))), 2);
+  assert.equal(isAI({ brevet: '3*D', ai: 'nee' }), false);
+});
+
+test('AI als duikleider: regel leider-ai blijft gelden (goed en fout)', () => {
+  const leider = () => maakDuiker(ins({ brevet: '4*D', ai: 'ja' }));
+  assert.deepEqual(ids(check([{ ...leider(), id: 'L1' }, d('k1D', { duiken: 2 })])), []);
+  assert.deepEqual(ids(check([{ ...leider(), id: 'L2' }, d('k1D', { duiken: 1 })])), ['leider-ai']);
+});
+
+test('oude gegevens: brevet "AI" zonder basis werkt zoals vroeger', () => {
+  const oud = maakDuiker(ins({ brevet: 'AI' }));
+  assert.equal(rang(oud), 5);
+  assert.equal(check([oud, d('4*D')]).maxDiepte, 40);
+  assert.equal(brevetKort({ brevet: 'AI' }), 'AI');
+});
+
+test('nitroxbrevet komt uit de extra brevetten; oude "nitrox: ja" telt tot je het aanpast', () => {
+  assert.equal(heeftNitroxBrevet({ extraBrevetten: ['GND', 'TSD'] }), true);
+  assert.equal(heeftNitroxBrevet({ extraBrevetten: ['ERD'] }), false);
+  assert.equal(heeftNitroxBrevet({ nitrox: 'ja' }), true);
+  assert.equal(heeftNitroxBrevet({ nitrox: 'ja', extraBrevetten: [] }), false);
+  assert.equal(maakDuiker(ins({ brevet: '2*D', extraBrevetten: ['BND'], mengsel: 'EAN32' })).nitroxBrevet, true);
+});
+
+test('labels: badge en uitgebreide tekst', () => {
+  assert.equal(brevetKort({ brevet: '4*D', ai: true }), 'AI');
+  assert.equal(brevetLang({ brevet: '4*D', ai: 'ja', extraBrevetten: ['GND', 'TSD'] }), 'AI (4*D), GND, TSD');
+  assert.equal(brevetLang({ brevet: '2*D', nitrox: true }), '2*D, nitrox');
 });

@@ -287,3 +287,7 @@ body.sleept { cursor: grabbing; }
 .badge.fout-badge { background: var(--rood); }
 .kaart-blok { border: 1px solid var(--rand); border-radius: 12px; padding: 10px 12px; }
 .kaart-blok summary { font-weight: 700; font-size: 17px; cursor: pointer; min-height: 32px; }
+.extra-brevetten { display: grid; gap: 6px; }
+.brevetgroep { border: 1px solid var(--rand); border-radius: 10px; padding: 6px 10px; }
+.brevetgroep summary { font-weight: 600; min-height: 36px; display: flex; align-items: center; cursor: pointer; }
+.brevetgroep .vinkje { padding: 4px 0; }

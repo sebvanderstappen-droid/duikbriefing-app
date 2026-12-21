@@ -151,6 +151,11 @@ export function importeerLeden(tekst, bekendeCodes) {
       if (b === null) {
         waarschuwingen.push(`Regel ${regel} (${naam}): brevet "${schoon(cel(rij, 'brevet'), 30)}" ken ik niet. Kies het brevet later in de ledenlijst.`);
         lid.brevet = '';
+      } else if (b === 'AI') {
+        // AI is an extra on 3*D or 4*D; the CSV does not say which
+        lid.brevet = '';
+        lid.ai = true;
+        waarschuwingen.push(`Regel ${regel} (${naam}): AI is een extra bovenop 3*D of 4*D. Kies in de ledenlijst 3*D of 4*D.`);
       } else lid.brevet = b;
     }
     if (herkend.includes('kandidaat')) {
@@ -164,7 +169,9 @@ export function importeerLeden(tekst, bekendeCodes) {
     if (herkend.includes('nitrox')) {
       const n = leesJaNee(cel(rij, 'nitrox'));
       if (n === null && cel(rij, 'nitrox')) waarschuwingen.push(`Regel ${regel} (${naam}): nitrox "${schoon(cel(rij, 'nitrox'), 20)}" is geen ja/nee.`);
-      lid.nitrox = n === true;
+      // A nitrox brevet code is kept as extra brevet; plain "ja" = level not known
+      const code = String(cel(rij, 'nitrox') || '').trim().toUpperCase();
+      lid.extraBrevetten = ['BND', 'GND', 'NI'].includes(code) ? [code] : n === true ? ['nitrox'] : [];
     }
     if (herkend.includes('aantalDuiken')) {
       const ruw = cel(rij, 'aantalDuiken');

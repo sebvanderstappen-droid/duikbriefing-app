@@ -57,13 +57,13 @@ export async function toonPloegen(scherm, app) {
   function chip(insId, ploeg) {
     const d = duikers[insId];
     const leider = ploeg && ploeg.duikleider === insId;
-    const extra = [d.kandidaat ? 'kand. ' + d.kandidaat : '', d.nitroxMengsel ? 'nitrox' : ''].filter(Boolean).join(' · ');
+    const extra = [d.ai && d.brevet !== 'AI' ? d.brevet : '', d.kandidaat ? 'kand. ' + d.kandidaat : '', d.nitroxMengsel ? 'nitrox' : ''].filter(Boolean).join(' · ');
     const c = el('div', {
       class: 'chip' + (leider ? ' leider' : '') + (gekozen === insId ? ' gekozen' : ''),
       dataset: { ins: insId }, role: 'button', tabindex: 0,
-      'aria-label': `${d.naam}, ${d.brevet || 'geen brevet'}${leider ? ', duikleider' : ''}`,
+      'aria-label': `${d.naam}, ${d.ai ? 'AI ' : ''}${d.brevet || 'geen brevet'}${leider ? ', duikleider' : ''}`,
     },
-    el('span', { class: 'badge' + (d.brevet && d.brevet !== 'geen' ? '' : ' leeg'), text: d.brevet || '?' }),
+    el('span', { class: 'badge' + (d.brevet && d.brevet !== 'geen' ? '' : ' leeg'), text: (d.ai ? 'AI' : d.brevet) || '?' }),
     el('span', { class: 'chip-tekst' },
       el('span', { text: (leider ? '★ ' : '') + d.naam }),
       extra ? el('small', { text: extra }) : null));

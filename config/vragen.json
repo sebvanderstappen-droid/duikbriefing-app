@@ -1,16 +1,18 @@
 {
-  "uitleg": "Inschrijfvragen. Velden: id (uniek, geen spaties), label (tekst op het scherm), type (tekst, tekstvak, getal, datum, tel, janee, keuze, meerkeuze, brevet), verplicht (true/false), opties (bij keuze/meerkeuze), hulp (kleine uitleg), bewaarBijLid (true = de app onthoudt het antwoord bij het lid voor de volgende keer), toonAls (enkel tonen als een ander veld een bepaalde waarde heeft). Een vraag schrappen = het blok weghalen.",
+  "uitleg": "Inschrijfvragen. Velden: id (uniek, geen spaties), label (tekst op het scherm), type (tekst, tekstvak, getal, datum, tel, janee, keuze, meerkeuze, brevet, extraBrevetten), verplicht (true/false), opties (bij keuze/meerkeuze), hulp (kleine uitleg), bewaarBijLid (true = de app onthoudt het antwoord bij het lid voor de volgende keer), toonAls (enkel tonen als een ander veld een bepaalde waarde heeft). Een vraag schrappen = het blok weghalen.",
   "groepen": [
     {
       "titel": "Duiker",
       "vragen": [
         { "id": "brevet", "label": "Brevet", "type": "brevet", "verplicht": true, "bewaarBijLid": true },
-        { "id": "mag60", "label": "60 m toegelaten", "type": "janee", "hulp": "Ja bij een 3*D met 60 m op de CMAS-kaart, of een AI met 4*D (Infomap p. 25). Anders 40 m.", "toonAls": { "veld": "brevet", "waarde": ["3*D", "AI"] }, "bewaarBijLid": true },
-        { "id": "kandidaat", "label": "Kandidaat voor", "type": "brevet", "leegToegelaten": true, "hulp": "Leeg laten als hij/zij geen opleiding volgt", "bewaarBijLid": true },
+        { "id": "ai", "label": "Assistent-Instructeur (AI)", "type": "janee", "hulp": "AI is een extra bovenop 3*D of 4*D. De diepte blijft die van het 3*D- of 4*D-brevet (Infomap p. 25).", "toonAls": { "veld": "brevet", "waarde": ["3*D", "4*D"] }, "bewaarBijLid": true },
+        { "id": "mag60", "label": "60 m toegelaten", "type": "janee", "hulp": "Ja bij een 3*D met 60 m op de CMAS-kaart (Infomap p. 25). Anders 40 m. Een 4*D mag altijd 60 m.", "toonAls": { "veld": "brevet", "waarde": ["3*D"] }, "bewaarBijLid": true },
+        { "id": "extraBrevetten", "label": "Extra brevetten", "type": "extraBrevetten", "hulp": "Nitrox, technisch, scooter, sidemount, ... Vink alles aan wat van toepassing is.", "bewaarBijLid": true },
+        { "id": "extraAnder", "label": "Andere extra brevetten", "type": "tekst", "hulp": "Vrije tekst, bv. een brevet van een andere federatie", "bewaarBijLid": true },
+        { "id": "kandidaat", "label": "Kandidaat voor", "type": "brevet", "groepen": ["lucht", "ai", "jeugd"], "leegToegelaten": true, "hulp": "Leeg laten als hij/zij geen opleiding volgt", "bewaarBijLid": true },
         { "id": "aantalDuiken", "label": "Aantal duiken", "type": "getal", "min": 0, "bewaarBijLid": true },
         { "id": "laatsteDuik", "label": "Datum laatste duik", "type": "datum", "bewaarBijLid": true },
-        { "id": "nitrox", "label": "Nitroxbrevet", "type": "janee", "bewaarBijLid": true },
-        { "id": "mengsel", "label": "Gewenst mengsel", "type": "tekst", "hulp": "bv. Lucht, EAN32", "toonAls": { "veld": "nitrox", "waarde": "ja" } },
+        { "id": "mengsel", "label": "Gewenst mengsel", "type": "tekst", "hulp": "bv. Lucht, EAN32", "toonAls": { "veld": "extraBrevetten", "waarde": ["BND", "GND", "NI", "nitrox"] } },
         { "id": "volwassen", "label": "18 jaar of ouder", "type": "janee", "bewaarBijLid": true }
       ]
     },

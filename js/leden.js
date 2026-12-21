@@ -3,8 +3,9 @@ import { el, leeg, voegToe, melding, bevestig, nieuwId, download, normaliseerNaa
 import * as opslag from './opslag.js';
 import { importeerLeden, sjabloonCSV } from './csv.js';
 import { maakFormulier } from './formulier.js';
+import { brevetKort, heeftNitroxBrevet } from './regels.js';
 
-const JA_NEE_VELDEN = ['nitrox', 'volwassen', 'mag60'];
+const JA_NEE_VELDEN = ['nitrox', 'volwassen', 'mag60', 'ai'];
 
 // Member object -> form values
 export function lidNaarWaarden(lid) {
@@ -12,6 +13,10 @@ export function lidNaarWaarden(lid) {
   for (const v of JA_NEE_VELDEN) {
     w[v] = lid[v] === true ? 'ja' : lid[v] === false ? 'nee' : '';
   }
+  // Old data: brevet "AI" -> choose 3*D or 4*D with the AI checkbox already on
+  if (lid.brevet === 'AI') { w.brevet = ''; w.ai = 'ja'; }
+  // Old data: "nitrox: ja" -> extra brevet "nitrox (niveau niet gekend)"
+  if (!Array.isArray(lid.extraBrevetten)) w.extraBrevetten = lid.nitrox === true ? ['nitrox'] : [];
   return w;
 }
 
@@ -44,7 +49,12 @@ function lidRegelTekst(lid, brevetNaam) {
   const delen = [];
   if (lid.kandidaat) delen.push('kandidaat ' + lid.kandidaat);
   if (lid.aantalDuiken !== null && lid.aantalDuiken !== undefined) delen.push(lid.aantalDuiken + ' duiken');
-  if (lid.nitrox) delen.push('nitrox');
+  const extra = Array.isArray(lid.extraBrevetten) ? lid.extraBrevetten.filter((c) => c !== 'nitrox') : [];
+  if (heeftNitroxBrevet(lid) && !extra.some((c) => ['BND', 'GND', 'NI'].includes(c))) delen.push('nitrox');
+  if (lid.ai && lid.brevet !== 'AI') delen.push(lid.brevet);
+  if (lid.brevet === 'AI') delen.push('kies 3*D of 4*D');
+  delen.push(...extra);
+  if (lid.extraAnder) delen.push(lid.extraAnder);
   if (lid.volwassen === false) delen.push('-18');
   return delen.join(' · ');
 }
@@ -73,7 +83,7 @@ export async function toonLeden(scherm, app) {
     for (const lid of gefilterd) {
       lijst.append(el('li', { class: 'kaart' },
         el('button', { class: 'kaart-hoofd', onclick: () => toonLidFormulier(scherm, app, lid) },
-          el('span', { class: 'badge' + (lid.brevet ? '' : ' leeg'), text: lid.brevet || '?' }),
+          el('span', { class: 'badge' + (lid.brevet ? '' : ' leeg'), text: brevetKort(lid) || '?' }),
           el('span', { class: 'kaart-tekst' },
             el('strong', { text: lid.naam }),
             el('small', { text: lidRegelTekst(lid) })),
