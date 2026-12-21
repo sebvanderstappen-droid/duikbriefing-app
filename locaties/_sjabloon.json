@@ -1,0 +1,53 @@
+{
+  "formaat": "duikbriefing-locatie",
+  "versie": 1,
+  "id": "_sjabloon",
+  "naam": "Nieuwe locatie (sjabloon)",
+  "land": "België",
+  "adres": "",
+  "gps": "",
+  "toegangHulpdiensten": "",
+  "maxDiepte": null,
+  "orientatie": "",
+  "inUitstap": "",
+  "waterinfo": "",
+  "gevaren": [],
+  "reglementering": "",
+  "telefoonbereik": "",
+  "zuurstof": "",
+  "ehbo": "",
+  "hulpnummers": [
+    {
+      "naam": "Algemeen alarmnummer",
+      "telefoon": "112",
+      "adres": "",
+      "opmerking": "Bron: NELOS Duikorganisatie Algemeen (okt. 2020), blz. 2"
+    }
+  ],
+  "ziekenhuizen": [],
+  "caissons": [
+    {
+      "naam": "Universitair Ziekenhuis Antwerpen (UZA)",
+      "telefoon": "+32 3 821 30 55",
+      "adres": "Wilrijkstraat 10, 2650 Edegem, België",
+      "opmerking": "24/24 u. Bron: NELOS Duikorganisatie Algemeen (okt. 2020), blz. 2. NOG NAKIJKEN."
+    },
+    {
+      "naam": "Militair Hospitaal Koningin Astrid (MHKA)",
+      "telefoon": "+32 2 262 22 82",
+      "adres": "Bruynstraat 1, 1120 Neder-over-Heembeek, België",
+      "opmerking": "Bron: NELOS Duikorganisatie Algemeen (okt. 2020), blz. 2. NOG NAKIJKEN."
+    }
+  ],
+  "nazorg": [
+    {
+      "naam": "NELOS-secretariaat (ongevalsaangifte binnen 15 dagen)",
+      "telefoon": "+32 15 29 04 86",
+      "adres": "Brusselsesteenweg 313-315, 2800 Mechelen",
+      "opmerking": "Bron: NELOS Duikorganisatie Algemeen (okt. 2020), blz. 3. NOG NAKIJKEN."
+    }
+  ],
+  "opmerkingen": "",
+  "bron": "Sjabloon. Vul per duikplaats aan en kijk de nummers na.",
+  "nagekekenOp": ""
+}

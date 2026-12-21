@@ -1,0 +1,143 @@
+{
+  "uitleg": "Briefing in volgorde van de duik. Per punt: id (uniek), label, voorWie (ADV, duikleiders, duikers, schipper, helpers), verplicht (true = verplicht item volgens de bron), wanneer (alle, diep, nitrox, boot), bron, auto (de app vult dit zelf in uit duik, locatie of ploegen) en/of invul (jij vult het in per duik). Een punt schrappen = het blok weghalen.",
+  "rollen": {
+    "ADV": "Algemeen duikverantwoordelijke",
+    "duikleiders": "Duikleiders",
+    "duikers": "Alle duikers",
+    "schipper": "Schipper",
+    "helpers": "Oppervlakteveiligheid en helpers"
+  },
+  "secties": [
+    {
+      "titel": "1. Organisatie",
+      "punten": [
+        { "id": "adv", "label": "Algemeen duikverantwoordelijke", "voorWie": ["duikers", "helpers", "schipper"], "auto": "adv", "bron": "Infomap 2026, p. 14, 3.1" },
+        { "id": "duikleiders", "label": "Duikleiders per ploeg", "voorWie": ["duikleiders", "duikers"], "auto": "duikleiders", "bron": "Infomap 2026, p. 14-15, 3.2" },
+        { "id": "helpers", "label": "Oppervlakteveiligheid en helpers", "voorWie": ["helpers", "duikers"], "auto": "helpers", "invul": true, "hulp": "Wie blijft aan de kant, wat is hun taak?", "bron": "Infomap 2026, p. 28, 8.2" },
+        { "id": "tijden", "label": "Uur te water en uiterst uit het water", "voorWie": ["duikers", "helpers", "schipper"], "invul": true, "bron": "Duikorganisatie Algemeen (NELOS-wiki), blz. 2" },
+        { "id": "schipper", "label": "Afspraken met de schipper: ankeren, markeerboei, drop- en recuperatieprocedure", "voorWie": ["ADV", "schipper", "duikleiders"], "wanneer": "boot", "verplicht": true, "auto": "schipper", "invul": true, "bron": "Infomap 2026, p. 37, 11 Bootduiken" },
+        { "id": "schroef", "label": "Schroef draait niet en boot verlegt niet zonder medeweten van de ADV; duikvlag gehesen; ladder aanwezig", "voorWie": ["ADV", "schipper"], "wanneer": "boot", "verplicht": true, "vast": "Afgesproken met de schipper.", "bron": "Infomap 2026, p. 37, 11 Bootduiken" }
+      ]
+    },
+    {
+      "titel": "2. Duikplaats en risico's",
+      "punten": [
+        { "id": "orientatie", "label": "Oriëntatie en af te leggen parcours", "voorWie": ["duikleiders", "duikers"], "verplicht": true, "auto": "orientatie", "invul": true, "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "water", "label": "Water: temperatuur, zicht, getij, stroming", "voorWie": ["duikers"], "auto": "waterinfo", "invul": true, "bron": "Duikorganisatie Algemeen (NELOS-wiki), blz. 1" },
+        { "id": "risicos", "label": "Veiligheidsaspecten: gevaren en risico's vandaag", "voorWie": ["duikers", "helpers", "schipper"], "verplicht": true, "auto": "risicos", "bron": "Infomap 2026, p. 29, 8.4" }
+      ]
+    },
+    {
+      "titel": "3. Ploegen",
+      "punten": [
+        { "id": "ploegen", "label": "Ploegindeling, duikleider en maximumdiepte per ploeg", "voorWie": ["duikleiders", "duikers"], "verplicht": true, "auto": "ploegen", "bron": "Infomap 2026, p. 29, 8.4 en p. 16, 4.1" }
+      ]
+    },
+    {
+      "titel": "4. Voor we te water gaan",
+      "punten": [
+        { "id": "buddycheck", "label": "Materiaalcontrole van alle duikers (buddycheck): volledig en werkend", "voorWie": ["duikleiders", "duikers"], "vast": "Elke ploeg doet een buddycheck.", "bron": "Infomap 2026, p. 28, 8.2" },
+        { "id": "aanmelden", "label": "Aanmelden bij de oppervlakteveiligheid", "voorWie": ["duikleiders", "helpers"], "invul": true, "hulp": "Hoe en bij wie melden de ploegen zich aan?", "bron": "Infomap 2026, p. 28, 8.2" },
+        { "id": "nitroxmengsels", "label": "Zuurstofpercentage en maximale operationele diepte van elk mengsel van elke duiker; markering van het materiaal", "voorWie": ["duikleiders", "duikers"], "wanneer": "nitrox", "verplicht": true, "auto": "nitrox", "invul": true, "bron": "Infomap 2026, p. 29, 8.4" }
+      ]
+    },
+    {
+      "titel": "5. Te water en afdalen",
+      "punten": [
+        { "id": "inUitstap", "label": "In het water gaan", "voorWie": ["duikers", "helpers", "schipper"], "verplicht": true, "auto": "inUitstap", "invul": true, "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "profiel", "label": "Duikprofiel: afdaling, verblijf op diepte, opstijging", "voorWie": ["duikleiders", "duikers"], "verplicht": true, "invul": true, "hulp": "bv. langs de lijn naar 18 m, daarna oplopend langs de wand", "bron": "Infomap 2026, p. 29, 8.4" }
+      ]
+    },
+    {
+      "titel": "6. Op diepte",
+      "punten": [
+        { "id": "maxDiepte", "label": "Maximumduikdiepte", "voorWie": ["duikleiders", "duikers"], "verplicht": true, "auto": "maxDiepte", "bron": "Infomap 2026, p. 29, 8.4 en p. 25, 7.1" },
+        { "id": "maxDuur", "label": "Maximumduikduur", "voorWie": ["duikleiders", "duikers", "helpers"], "verplicht": true, "invul": true, "hulp": "bv. 45 minuten", "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "reservedruk", "label": "Reservedruk", "voorWie": ["duikleiders", "duikers"], "verplicht": true, "auto": "reservedruk", "bron": "Infomap 2026, p. 29, 8.4 en p. 31, 8.6.1" },
+        { "id": "nultijd", "label": "Nultijd voor deze duik en maximumbodemtijd", "voorWie": ["duikleiders", "duikers"], "wanneer": "diep", "verplicht": true, "invul": true, "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "luchtvoorraad", "label": "Luchtvoorraad en -verbruik", "voorWie": ["duikleiders", "duikers"], "wanneer": "diep", "verplicht": true, "invul": true, "bron": "Infomap 2026, p. 29, 8.4" }
+      ]
+    },
+    {
+      "titel": "7. Opstijgen en decompressie",
+      "punten": [
+        { "id": "decomiddel", "label": "Primair decompressiemiddel (incl. instellingen) van elke duiker", "voorWie": ["duikers"], "verplicht": true, "invul": true, "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "tts", "label": "Maximum toegelaten decostops en/of maximale tijd om de oppervlakte te bereiken (TTS)", "voorWie": ["duikleiders", "duikers"], "verplicht": true, "invul": true, "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "osb", "label": "Communicatie met de oppervlakte: gebruik van de OSB", "voorWie": ["duikleiders", "helpers", "schipper"], "verplicht": false, "invul": true, "hulp": "Wanneer laten we de OSB op, wat doet de oppervlakte dan?", "bron": "Infomap 2026, p. 29, 8.4 (verplicht bij diepe duiken)" },
+        { "id": "decoplan", "label": "Decompressieplan (incl. gemengde decompressie en 12 m-stop), back-up decompressiemiddel, duiktekens decompressie", "voorWie": ["duikleiders", "duikers"], "wanneer": "diep", "verplicht": true, "invul": true, "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "nitroxdeco", "label": "Nitrox: decompressie op het laagste zuurstofpercentage, beperkt versneld decompresseren, wisselademhaling met verschillende mengsels, stuiptrekkingen", "voorWie": ["duikleiders", "duikers"], "wanneer": "nitrox", "verplicht": true, "invul": true, "bron": "Infomap 2026, p. 29, 8.4" }
+      ]
+    },
+    {
+      "titel": "8. Einde duik",
+      "punten": [
+        { "id": "einde", "label": "Eindeduikafspraken", "voorWie": ["duikleiders", "duikers"], "verplicht": true, "invul": true, "hulp": "bv. bij reservedruk van één duiker, bij koude, na de maximumduur", "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "uitstap", "label": "Uit het water gaan en afmelden bij de oppervlakteveiligheid", "voorWie": ["duikers", "helpers", "schipper"], "verplicht": true, "invul": true, "bron": "Infomap 2026, p. 28-29, 8.2 en 8.4" }
+      ]
+    },
+    {
+      "titel": "9. Als het misloopt",
+      "punten": [
+        { "id": "verlies", "label": "Verliesprocedure", "voorWie": ["duikleiders", "duikers", "helpers"], "verplicht": true, "auto": "verliesprocedure", "invul": true, "hulp": "Bij decompressieduik: optie 1 of 2 (Infomap p. 32)", "bron": "Infomap 2026, p. 29, 8.4 en p. 32, 8.7" },
+        { "id": "noodplan", "label": "Noodplan: zuurstof, EHBO, wie doet wat", "voorWie": ["ADV", "helpers", "duikleiders"], "auto": "noodplan", "bron": "Duikorganisatie Algemeen (NELOS-wiki), blz. 2" }
+      ]
+    },
+    {
+      "titel": "10. Na de duik",
+      "punten": [
+        { "id": "nvt", "label": "Te respecteren niet-vlieg-tijd (NVT)", "voorWie": ["duikers"], "verplicht": true, "invul": true, "bron": "Infomap 2026, p. 29, 8.4" },
+        { "id": "debriefing", "label": "Debriefing", "voorWie": ["duikleiders", "duikers"], "invul": true, "hulp": "Waar en wanneer?", "bron": "Infomap 2026, p. 28, 8.2" }
+      ]
+    }
+  ],
+  "risicoSuggesties": {
+    "bron": "Duikorganisatie Algemeen (NELOS-wiki), blz. 1: RI&E; laatste punt is een eigen aanvulling",
+    "lijst": [
+      "Weersverwachting (storm, onweer)",
+      "Golfhoogte en richting / richting wind",
+      "Getij",
+      "Stroomrichting / tijdstip kentering",
+      "Gevaarlijke stroming",
+      "Vissers, fuiken of visnetten in de buurt",
+      "Schepen, voor anker of vaarbeweging",
+      "Obstakels onder water",
+      "Watertemperatuur",
+      "Te verwachten helderheid van het water",
+      "Toegangsroute vrij (ook voor hulpdiensten)",
+      "Pad naar het water (glad, steil, donker)"
+    ]
+  },
+  "taken": {
+    "bron": "Duikorganisatie Algemeen (NELOS-wiki), blz. 2: De 10 reddende acties",
+    "lijst": [
+      "Redding onder water",
+      "Eerste handelingen aan de oppervlakte",
+      "Slepen naar de kant/boot",
+      "Aan de kant/op de boot brengen",
+      "Diagnose stellen",
+      "Hulpdiensten verwittigen",
+      "Nieuwsgierigen op afstand houden, plaats beveiligen",
+      "CPR uitvoeren en eerste zorgen",
+      "Zuurstof toedienen",
+      "Hulpdiensten opwachten"
+    ]
+  },
+  "hulpdienstenVerwittigen": {
+    "bron": "Duikorganisatie Algemeen (NELOS-wiki), blz. 3",
+    "stappen": [
+      "Blijf kalm, geef rustig en duidelijk alle info door.",
+      "Geef de locatie door waar het slachtoffer zich bevindt.",
+      "Meld dat het om een duikongeval gaat en vraag om medische bijstand.",
+      "Zeg indien mogelijk om wat soort ongeval het gaat, bv. beenbreuk of mogelijk deco-ongeval (hyperbaar centrum verwittigen).",
+      "Vermeld de symptomen: bij bewustzijn, ademhaling, bloedcirculatie.",
+      "Vermeld geslacht en leeftijd van het slachtoffer.",
+      "Geef de duikcomputer van het slachtoffer mee met de hulpdiensten.",
+      "Vang de hulpdiensten op of duid iemand aan om ze op te vangen."
+    ]
+  },
+  "verliesprocedure": {
+    "bron": "Infomap 2026, p. 32, 8.7",
+    "standaard": "Enkele meters stijgen, 360° draaien en goed rondkijken (ook boven en onder), niet langer dan 30 seconden. Niemand gezien: stijgen aan de voorgeschreven snelheid.",
+    "nultijd": "Opstijgen tot aan de oppervlakte, oppervlakteveiligheid verwittigen, deelnemen aan de zoekactie."
+  }
+}

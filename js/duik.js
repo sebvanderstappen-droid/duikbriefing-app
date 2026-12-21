@@ -4,6 +4,8 @@ import * as opslag from './opslag.js';
 import { alleLeden } from './leden.js';
 import { deelnemerKaart } from './inschrijven.js';
 import { ploegenSamenvatting } from './ploegen.js';
+import { alleLocaties } from './locaties.js';
+import { ontbrekendNoodplan } from './locatieformaat.js';
 
 const DAGEN = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
 
@@ -73,14 +75,35 @@ function lidKeuze(id, leden, waarde, leegTekst) {
 }
 
 export async function toonDuikFormulier(scherm, app, duik) {
-  const leden = await alleLeden();
+  const [leden, locaties] = await Promise.all([alleLeden(), alleLocaties()]);
   leeg(scherm);
   const datum = el('input', { id: 'd-datum', type: 'date' });
   datum.value = duik ? duik.datum : vandaag();
   const uur = el('input', { id: 'd-uur', type: 'time' });
   uur.value = duik ? duik.uur : '';
-  const locatie = el('input', { id: 'd-locatie', type: 'text', maxlength: 100, autocomplete: 'off' });
-  locatie.value = duik ? duik.locatie : '';
+  // A location from the list (with emergency plan), or just a name
+  const locatieKeuze = el('select', { id: 'd-locatie' },
+    el('option', { value: '', text: locaties.length ? '(kies een locatie)' : '(nog geen locaties: zie Locaties)' }),
+    locaties.map((l) => el('option', { value: l.id, text: l.naam })),
+    el('option', { value: '__tekst__', text: 'Andere (enkel naam, zonder noodplan)' }));
+  const locatie = el('input', { id: 'd-locatie-tekst', type: 'text', maxlength: 100, autocomplete: 'off', placeholder: 'Naam van de duikplaats' });
+  locatie.value = duik && !duik.locatieId ? duik.locatie || '' : '';
+  locatieKeuze.value = duik && duik.locatieId && locaties.some((l) => l.id === duik.locatieId) ? duik.locatieId
+    : duik && duik.locatie ? '__tekst__' : '';
+  const tekstBlok = el('div', { class: 'veld' }, locatie);
+  const werkLocatieBij = () => { tekstBlok.hidden = locatieKeuze.value !== '__tekst__'; };
+  locatieKeuze.addEventListener('change', werkLocatieBij);
+  werkLocatieBij();
+
+  const boot = el('input', { type: 'checkbox', id: 'd-boot' });
+  boot.checked = !!(duik && duik.boot);
+  const schipper = el('input', { id: 'd-schipper', type: 'text', maxlength: 100 });
+  schipper.value = duik ? duik.schipper || '' : '';
+  const schipperBlok = el('div', {});
+  const werkBootBij = () => { schipperBlok.hidden = !boot.checked; };
+  boot.addEventListener('change', werkBootBij);
+  const helpers = el('input', { id: 'd-helpers', type: 'text', maxlength: 200 });
+  helpers.value = duik ? duik.helpers || '' : '';
   const leider = lidKeuze('d-leider', leden, duik && duik.duikleider, '(nog niet gekozen)');
   const adv = lidKeuze('d-adv', leden, duik && duik.adv, '(nog niet gekozen)');
   const opmerking = el('textarea', { id: 'd-opm', rows: 3, maxlength: 500 });
@@ -91,11 +114,16 @@ export async function toonDuikFormulier(scherm, app, duik) {
 
   async function bewaar() {
     if (!datum.value) { melding('Kies een datum voor de duik.', 'fout'); return; }
+    const gekozenLocatie = locaties.find((l) => l.id === locatieKeuze.value) || null;
     const nieuw = {
       ...(duik || { id: nieuwId('d') }),
       datum: datum.value,
       uur: uur.value,
-      locatie: locatie.value.replace(/\s+/g, ' ').trim(),
+      locatieId: gekozenLocatie ? gekozenLocatie.id : null,
+      locatie: gekozenLocatie ? gekozenLocatie.naam : locatieKeuze.value === '__tekst__' ? locatie.value.replace(/\s+/g, ' ').trim() : '',
+      boot: boot.checked,
+      schipper: boot.checked ? schipper.value.trim() : '',
+      helpers: helpers.value.trim(),
       duikleider: leider.value || null,
       adv: adv.value || null,
       opmerking: opmerking.value.trim(),
@@ -125,11 +153,15 @@ export async function toonDuikFormulier(scherm, app, duik) {
     el('fieldset', {}, el('legend', { text: 'Wanneer en waar' }),
       veld('d-datum', 'Datum *', datum),
       veld('d-uur', 'Uur', uur),
-      veld('d-locatie', 'Locatie', locatie, 'Voorlopig gewone tekst. Locatiebestanden met noodplan komen in mijlpaal 4.')),
+      veld('d-locatie', 'Locatie', locatieKeuze, 'Kies een locatie uit de lijst voor het noodplan in de briefing.'),
+      tekstBlok,
+      el('div', { class: 'veld vinkje' }, boot, el('label', { for: 'd-boot', text: 'Bootduik' })),
+      voegToe(schipperBlok, veld('d-schipper', 'Schipper', schipper))),
     el('fieldset', {}, el('legend', { text: 'Verantwoordelijken' }),
       veld('d-leider', 'Duikleider', leider),
       veld('d-adv', 'Algemeen duikverantwoordelijke (ADV)', adv,
         'Infomap 2026 p. 14: duikt er maar één ploeg, dan is de duikleider ook ADV.'),
+      veld('d-helpers', 'Oppervlakteveiligheid / helpers', helpers, 'Wie blijft aan de kant? Namen, gescheiden door komma\'s.'),
       !leden.length ? el('p', { class: 'klein-tekst', text: 'De ledenlijst is leeg: laad eerst je leden in om hier iemand te kiezen.' }) : null),
     el('fieldset', {}, el('legend', { text: 'Opmerking' }), veld('d-opm', 'Opmerking', opmerking)),
     el('div', { class: 'knoppenrij vast' },
@@ -143,6 +175,8 @@ export async function toonDuik(scherm, app) {
   const duik = app.huidigeDuikId ? await opslag.haal('duiken', app.huidigeDuikId) : null;
   if (!duik) return toonDuiken(scherm, app);
   const [leden, deelnemers, alleIns] = await Promise.all([alleLeden(), deelnemersVan(duik.id), opslag.alle('inschrijvingen')]);
+  const locatie = duik.locatieId ? await opslag.haal('locaties', duik.locatieId) : null;
+  const ontbreekt = locatie ? ontbrekendNoodplan(locatie) : null;
   const naamVan = (id) => (leden.find((l) => l.id === id) || {}).naam || '—';
   leeg(scherm);
 
@@ -170,6 +204,12 @@ export async function toonDuik(scherm, app) {
       el('button', { class: 'knop tweede', onclick: () => app.ga('whatsapp'), text: 'WhatsApp plakken' })),
     el('button', { class: 'knop breed' + (s.fout ? ' gevaar-rand' : ''), onclick: () => app.ga('ploegen'), text: 'Ploegen maken' }),
     el('p', { class: 'klein-tekst ploeg-stand' + (s.fout ? ' fout' : ''), text: ploegTekst }),
+    el('div', { class: 'knoppenrij' },
+      el('button', { class: 'knop', onclick: () => app.ga('briefing'), text: 'Briefing' }),
+      el('button', { class: 'knop gevaar-vol', onclick: () => app.ga('noodplan'), text: 'Noodplan' })),
+    !locatie ? el('p', { class: 'let-op', text: duik.locatieId ? 'De locatie van deze duik bestaat niet meer: kies een andere via "Duikgegevens wijzigen".'
+      : 'Geen locatie met noodplan gekozen. Kies er een via "Duikgegevens wijzigen".' })
+      : ontbreekt.length ? el('p', { class: 'let-op', text: 'Noodplan onvolledig: ' + ontbreekt.join(', ') }) : null,
     el('button', { class: 'link', onclick: () => toonDuikFormulier(scherm, app, duik), text: 'Duikgegevens wijzigen' }),
     los.length ? el('p', { class: 'let-op' }, `${los.length} oudere inschrijving(en) horen bij geen duik. `,
       el('button', { class: 'link', onclick: koppelLos, text: 'Koppel ze aan deze duik' })) : null,

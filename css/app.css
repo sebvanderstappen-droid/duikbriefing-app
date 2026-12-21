@@ -253,3 +253,35 @@ body.sleept { cursor: grabbing; }
 .gevaar-rand { border-color: var(--rood); }
 .ploeg-stand { margin-top: 4px; }
 .ploeg-stand.fout { color: var(--rood); font-weight: 600; }
+
+/* ---- Mijlpaal 4: locaties, briefing, noodplan ---- */
+.marge { margin-top: 16px; }
+.contacten .contact { display: grid; gap: 6px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--rand); border-radius: 10px; }
+.noodplan-veld .veld-label { color: var(--rood); }
+.knop.gevaar-vol { background: var(--rood); border-color: var(--rood); color: #fff; }
+.rollen { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.rol { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--blauw-licht); color: var(--blauw); }
+.rol-schipper { background: #e6f4ea; color: #1e6b34; }
+.rol-helpers { background: #fff3d6; color: #7a5200; }
+.rol-ADV { background: #efe6f7; color: #5b2a86; }
+.auto-tekst { white-space: pre-line; background: var(--blauw-licht); border-radius: 8px; padding: 8px 10px; margin: 4px 0; }
+.briefing-punt.ontbreekt { border-left: 4px solid var(--rood); padding-left: 10px; }
+.hulp.bron { font-size: 12px; }
+.let-op-tekst, .ontbreekt-rood { color: var(--rood); font-weight: 700; }
+.risico { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--rand); }
+.suggesties { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; }
+.vaste-gevaren { margin: 0 0 8px; padding-left: 20px; }
+.voorlees-sectie h3 { margin-top: 24px; border-bottom: 2px solid var(--blauw); }
+.voorlees-punt { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--rand); font-size: 19px; }
+.voorlees-punt input { width: 28px; height: 28px; flex: none; margin-top: 2px; }
+.voorlees-tekst { display: block; white-space: pre-line; margin-top: 4px; }
+.voorlees-punt.gedaan { opacity: .45; }
+.voorlees-punt.leeg-punt .voorlees-tekst { color: var(--rood); }
+.nood-titel { color: var(--rood); }
+.nood-blok { border: 2px solid var(--rand); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.nood-blok h3 { margin: 0 0 6px; font-size: 17px; }
+.nood-blok .groot { font-size: 19px; white-space: pre-line; margin: 0; }
+.nood-contact { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; }
+.knop.bel { background: var(--rood); border-color: var(--rood); color: #fff; text-decoration: none; white-space: nowrap; }
+.taak { display: grid; grid-template-columns: 1fr 40%; gap: 8px; align-items: center; padding: 4px 0; }
+.badge.fout-badge { background: var(--rood); }
