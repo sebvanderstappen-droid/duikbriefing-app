@@ -1,7 +1,7 @@
 // Content of the dive PDF: team sheet, briefing, emergency plan. Pure (no DOM), tested in tests/pdf.test.mjs.
 // Privacy: only name, brevet and depth of participants. No phone numbers, emergency contacts or medical dates.
 import { PdfDoc } from '../lib/pdf-mini.js';
-import { maakBriefing } from './briefinginhoud.js';
+import { maakBriefing, veiligheidsOverzicht } from './briefinginhoud.js';
 import { isAI } from './regels.js';
 
 const ROOD = [179, 38, 30];
@@ -104,12 +104,21 @@ export function maakDuikPdf({ duik, locatie, deelnemers, namen, briefingCfg, reg
   contacten('Hulpnummers', loc.hulpnummers);
   blok('Adres duikplaats (doorgeven aan hulpdiensten)', [loc.adres, loc.gps ? 'GPS: ' + loc.gps : ''].filter(Boolean).join('\n'));
   if (loc.toegangHulpdiensten) blok('Toegang hulpdiensten', loc.toegangHulpdiensten);
-  blok('Zuurstof', loc.zuurstof);
-  blok('EHBO-koffer', loc.ehbo);
+  const vo = veiligheidsOverzicht(briefingCfg, duik, locatie);
+  const check = Object.fromEntries(vo.punten.map((p) => [p.id, p]));
+  const plaats = (id) => (check[id] && check[id].waar) || loc[id] || '';
+  blok('Zuurstof', plaats('zuurstof'));
+  blok('EHBO-koffer', plaats('ehbo'));
+  if (plaats('aed')) blok('AED', plaats('aed'));
   blok('Telefoonbereik', loc.telefoonbereik);
   contacten('Dichtstbijzijnde ziekenhuis', loc.ziekenhuizen);
   contacten('Hyperbaar centrum (caisson)', loc.caissons);
 
+  if (vo.totaal) {
+    doc.kop(`Veiligheidscheck (${vo.aantalOk} van ${vo.totaal} gecontroleerd)`, { grootte: 12 });
+    doc.tabel([{ titel: 'OK', breedte: 0.5 }, { titel: 'Wat', breedte: 3.2 }, { titel: 'Waar', breedte: 2 }, { titel: 'Wie', breedte: 1.3 }],
+      vo.punten.map((p) => [p.ok ? 'v' : '', p.label, p.waar, p.wie]));
+  }
   const taken = Object.entries((duik.briefing && duik.briefing.taken) || {}).filter(([, w]) => w);
   if (taken.length) {
     doc.kop('Wie doet wat?', { grootte: 12 });

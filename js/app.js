@@ -8,6 +8,7 @@ import { toonPloegen } from './ploegen.js';
 import { vraagBlijvendeOpslag } from './opslag.js';
 import { toonLocaties } from './locaties.js';
 import { toonBriefing, toonNoodplan } from './briefing.js';
+import { toonVeiligheid } from './veiligheid.js';
 
 const schermen = {
   duiken: toonDuiken,
@@ -19,11 +20,12 @@ const schermen = {
   locaties: toonLocaties,
   briefing: toonBriefing,
   noodplan: toonNoodplan,
+  veiligheid: toonVeiligheid,
 };
 
 // Which nav button lights up for each screen
 const TAB = { duiken: 'duiken', duik: 'duiken', whatsapp: 'duiken', ploegen: 'duiken', inschrijven: 'inschrijven', leden: 'leden',
-  locaties: 'locaties', briefing: 'duiken', noodplan: 'duiken' };
+  locaties: 'locaties', briefing: 'duiken', noodplan: 'duiken', veiligheid: 'duiken' };
 
 async function laadJSON(pad) {
   const r = await fetch(pad);

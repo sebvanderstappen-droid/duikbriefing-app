@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { maakBriefing, reservedruk } from '../js/briefinginhoud.js';
+import { maakBriefing, reservedruk, veiligheidsOverzicht } from '../js/briefinginhoud.js';
 
 const cfg = JSON.parse(readFileSync(new URL('../config/briefing.json', import.meta.url), 'utf8'));
 const regels = JSON.parse(readFileSync(new URL('../config/regels.json', import.meta.url), 'utf8'));
@@ -75,4 +75,33 @@ test('enkel ingevulde taken komen in de briefing', () => {
   const t = punt(maakBriefing(cfg, { duik, locatie, deelnemers: [], regels }), 'noodplan').tekst;
   assert.match(t, /Zuurstof toedienen: Kristel/);
   assert.doesNotMatch(t, /Diagnose/);
+});
+
+test('veiligheidscheck: elk punt heeft een bron; AED staat als eigen aanvulling', () => {
+  for (const p of cfg.veiligheidscheck.punten) assert.ok(p.id && p.label && p.bron, p.id);
+  assert.match(cfg.veiligheidscheck.punten.find((p) => p.id === 'aed').bron, /Eigen aanvulling/);
+});
+
+test('veiligheidscheck: plaats uit de locatie, tenzij vandaag anders ingevuld', () => {
+  const duik = { helpers: 'Kristel', veiligheid: { punten: { zuurstof: { ok: true, waar: 'In de auto van Jan', wie: 'Jan' }, ehbo: { ok: false } }, opp: { standby: 'Ploeg 3' } } };
+  const v = veiligheidsOverzicht(cfg, duik, { ...locatie, aed: 'Ingang duikcentrum' });
+  const p = Object.fromEntries(v.punten.map((x) => [x.id, x]));
+  assert.equal(p.zuurstof.waar, 'In de auto van Jan');
+  assert.equal(p.ehbo.waar, 'Idem');
+  assert.equal(p.ehbo.waarUitLocatie, true);
+  assert.equal(p.aed.waar, 'Ingang duikcentrum');
+  assert.equal(v.aantalOk, 1);
+  assert.equal(v.opp.wie, 'Kristel');
+  assert.equal(v.opp.standby, 'Ploeg 3');
+});
+
+test('briefing toont de veiligheidscheck en de oppervlakteveiligheid', () => {
+  const duik = { ploegen: [], helpers: 'Kristel', veiligheid: { punten: { water: { ok: true, waar: 'Koelbox' } }, opp: { plaats: 'Aan de steiger', aanmelden: 'Lijst bij Kristel' } } };
+  const b = maakBriefing(cfg, { duik, locatie, deelnemers: [], regels });
+  const veilig = punt(b, 'veiligheid').tekst;
+  assert.match(veilig, /1 van \d+ gecontroleerd/);
+  assert.match(veilig, /\[OK\] Drinkwater aanwezig - Koelbox/);
+  assert.match(veilig, /\[NOG NIET\] Zuurstof/);
+  assert.match(punt(b, 'helpers').tekst, /Wie: Kristel\nWaar: Aan de steiger/);
+  assert.match(punt(b, 'aanmelden').tekst, /Lijst bij Kristel/);
 });

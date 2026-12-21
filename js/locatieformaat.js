@@ -21,6 +21,7 @@ export const VELDEN = [
   { id: 'telefoonbereik', label: 'Telefoonbereik', type: 'tekst', noodplan: true },
   { id: 'zuurstof', label: 'Plaats zuurstof', type: 'tekst', noodplan: true },
   { id: 'ehbo', label: 'Plaats EHBO-koffer', type: 'tekst', noodplan: true },
+  { id: 'aed', label: 'Plaats AED (dichtstbijzijnde)', type: 'tekst', hulp: 'bv. aan de ingang van het duikcentrum' },
   { id: 'hulpnummers', label: 'Hulpnummers', type: 'contacten', noodplan: true },
   { id: 'ziekenhuizen', label: 'Dichtstbijzijnde ziekenhuis', type: 'contacten', noodplan: true },
   { id: 'caissons', label: 'Hyperbaar centrum (caisson)', type: 'contacten', noodplan: true },

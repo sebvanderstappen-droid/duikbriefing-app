@@ -6,6 +6,8 @@ import { deelnemerKaart } from './inschrijven.js';
 import { ploegenSamenvatting } from './ploegen.js';
 import { alleLocaties } from './locaties.js';
 import { deelDuikPdf } from './pdf.js';
+import { veiligheidsOverzicht } from './briefinginhoud.js';
+import { laadCfg as laadBriefingCfg } from './briefing.js';
 import { backupBlok } from './backup.js';
 import { ontbrekendNoodplan } from './locatieformaat.js';
 
@@ -180,6 +182,7 @@ export async function toonDuik(scherm, app) {
   const [leden, deelnemers, alleIns] = await Promise.all([alleLeden(), deelnemersVan(duik.id), opslag.alle('inschrijvingen')]);
   const locatie = duik.locatieId ? await opslag.haal('locaties', duik.locatieId) : null;
   const ontbreekt = locatie ? ontbrekendNoodplan(locatie) : null;
+  const veilig = veiligheidsOverzicht(await laadBriefingCfg(), duik, locatie);
   const naamVan = (id) => (leden.find((l) => l.id === id) || {}).naam || '—';
   leeg(scherm);
 
@@ -210,6 +213,8 @@ export async function toonDuik(scherm, app) {
     el('div', { class: 'knoppenrij' },
       el('button', { class: 'knop', onclick: () => app.ga('briefing'), text: 'Briefing' }),
       el('button', { class: 'knop gevaar-vol', onclick: () => app.ga('noodplan'), text: 'Noodplan' })),
+    el('button', { class: 'knop breed' + (veilig.aantalOk < veilig.totaal ? ' tweede' : ''), onclick: () => app.ga('veiligheid'),
+      text: `✅ Veiligheid aan de kant (${veilig.aantalOk}/${veilig.totaal})` }),
     el('button', { class: 'knop tweede breed', onclick: () => deelDuikPdf(app), text: '📄 PDF delen (ploegen, briefing, noodplan)' }),
     !locatie ? el('p', { class: 'let-op', text: duik.locatieId ? 'De locatie van deze duik bestaat niet meer: kies een andere via "Duikgegevens wijzigen".'
       : 'Geen locatie met noodplan gekozen. Kies er een via "Duikgegevens wijzigen".' })

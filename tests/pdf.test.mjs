@@ -64,3 +64,15 @@ test('duik-PDF: 3 delen, geen telefoonnummers of noodcontacten van deelnemers', 
   assert.match(t, /ONTBREEKT/);
   assert.equal(bestandsnaam(duik), 'duik-2026-12-28-testput-zelie.pdf');
 });
+
+test('duik-PDF bevat de veiligheidscheck met plaats', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { maakDuikPdf } = await import('../js/pdfinhoud.js');
+  const briefingCfg = JSON.parse(readFileSync(new URL('../config/briefing.json', import.meta.url), 'utf8'));
+  const regels = JSON.parse(readFileSync(new URL('../config/regels.json', import.meta.url), 'utf8'));
+  const duik = { id: 'd', datum: '2026-12-28', ploegen: [], veiligheid: { punten: { aed: { ok: true, waar: 'Ingang zwembad' } } } };
+  const t = alsTekst(maakDuikPdf({ duik, locatie: { naam: 'Put', zuurstof: 'Koffer' }, deelnemers: [], namen: () => null, briefingCfg, regels }).bytes());
+  assert.match(t, /Veiligheidscheck \\\(1 van \d+ gecontroleerd\\\)/);
+  assert.ok(t.includes('Ingang zwembad'));
+  assert.ok(t.includes('(AED)'));
+});

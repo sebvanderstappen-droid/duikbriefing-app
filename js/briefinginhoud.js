@@ -49,6 +49,21 @@ export function reservedruk(diepste) {
 
 function lijstTekst(a) { return a.filter(Boolean).join('\n'); }
 
+// Safety check before departure (config: briefing.json > veiligheidscheck)
+// duik.veiligheid = { punten: { id: { ok, waar, wie } }, opp: { plaats, standby, aanmelden, communicatie } }
+export function veiligheidsOverzicht(briefingCfg, duik, locatie) {
+  const vc = briefingCfg.veiligheidscheck || { punten: [], oppervlakte: { velden: [] } };
+  const bewaard = (duik.veiligheid && duik.veiligheid.punten) || {};
+  const loc = locatie || {};
+  const punten = vc.punten.map((p) => {
+    const b = bewaard[p.id] || {};
+    const uitLocatie = p.locatieVeld ? loc[p.locatieVeld] || '' : '';
+    return { ...p, vraagWaar: !!p.waar, vraagWie: !!p.wie, ok: b.ok === true, waar: b.waar || uitLocatie, waarUitLocatie: !b.waar && !!uitLocatie, wie: b.wie || '' };
+  });
+  const opp = { ...((duik.veiligheid && duik.veiligheid.opp) || {}), wie: duik.helpers || '' };
+  return { punten, opp, oppVelden: vc.oppervlakte.velden, aantalOk: punten.filter((p) => p.ok).length, totaal: punten.length };
+}
+
 // Automatic text for a point; null = nothing automatic
 function autoTekst(soort, d) {
   const { duik, locatie, ploegen, deelnemers, namen, briefingCfg, soortInfo, gegevens } = d;
@@ -57,6 +72,22 @@ function autoTekst(soort, d) {
     case 'adv': return duik.adv ? namen(duik.adv) : null;
     case 'duikleiders': return ploegen.length ? lijstTekst(ploegen.map((p) => `Ploeg ${p.nr}: ${p.leider || 'geen duikleider aangeduid'}`)) : null;
     case 'helpers': return duik.helpers || null;
+    case 'oppervlakte': {
+      const { opp, oppVelden } = veiligheidsOverzicht(briefingCfg, duik, locatie);
+      const korte = { wie: 'Wie', plaats: 'Waar', standby: 'Stand-by', aanmelden: 'Aan- en afmelden', communicatie: 'Communicatie' };
+      const r = oppVelden.filter((v) => opp[v.id]).map((v) => `${korte[v.id] || v.label}: ${opp[v.id]}`);
+      return r.length ? lijstTekst(r) : null;
+    }
+    case 'veiligheid': {
+      const { punten, aantalOk, totaal } = veiligheidsOverzicht(briefingCfg, duik, locatie);
+      if (!totaal) return null;
+      const r = punten.map((p) => `${p.ok ? '[OK]' : '[NOG NIET]'} ${p.label}${p.waar ? ' - ' + p.waar : ''}${p.wie ? ' (' + p.wie + ')' : ''}`);
+      return lijstTekst([`${aantalOk} van ${totaal} gecontroleerd`, ...r]);
+    }
+    case 'aanmelden': {
+      const { opp } = veiligheidsOverzicht(briefingCfg, duik, locatie);
+      return opp.aanmelden || null;
+    }
     case 'schipper': return duik.schipper ? `Schipper: ${duik.schipper}` : null;
     case 'orientatie': return loc.orientatie || null;
     case 'waterinfo': return loc.waterinfo || null;

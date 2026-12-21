@@ -25,6 +25,7 @@ De app toont in het noodplan **enkel** wat in het bestand staat. Ontbreekt er ie
 | `telefoonbereik` | tekst | bv. `"Goed bereik op de parking, niet aan de steiger"` (noodplan) |
 | `zuurstof` | tekst | waar staat de zuurstof (noodplan) |
 | `ehbo` | tekst | waar staat de EHBO-koffer (noodplan) |
+| `aed` | tekst | waar hangt de dichtstbijzijnde AED (optioneel) |
 | `hulpnummers` | lijst van contacten | bv. 112 (noodplan) |
 | `ziekenhuizen` | lijst van contacten | dichtstbijzijnde ziekenhuis (noodplan) |
 | `caissons` | lijst van contacten | hyperbaar centrum (noodplan) |

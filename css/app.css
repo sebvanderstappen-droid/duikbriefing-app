@@ -291,3 +291,13 @@ body.sleept { cursor: grabbing; }
 .brevetgroep { border: 1px solid var(--rand); border-radius: 10px; padding: 6px 10px; }
 .brevetgroep summary { font-weight: 600; min-height: 36px; display: flex; align-items: center; cursor: pointer; }
 .brevetgroep .vinkje { padding: 4px 0; }
+.veilig-teller { font-weight: 700; font-size: 18px; color: var(--rood); }
+.veilig-teller.klaar { color: #1e6b34; }
+.veilig-punt { border-left: 4px solid var(--rood); padding: 8px 0 8px 10px; margin-bottom: 10px; }
+.veilig-punt.ok { border-left-color: #2e8b47; }
+.veilig-velden { display: grid; gap: 4px; margin: 6px 0 0 36px; }
+.veilig-velden input, .risico input, .contact input, .taak input {
+  width: 100%; font-size: 17px; padding: 10px 12px; border: 2px solid var(--rand); border-radius: 10px; background: #fff;
+}
+.veilig-punt .vinkje label { font-size: 17px; }
+.vinkje input { flex: none; }

@@ -3,12 +3,12 @@ import { el, leeg, voegToe, melding } from './ui.js';
 import * as opslag from './opslag.js';
 import { deelnemersVan, duikTitel } from './duik.js';
 import { alleLeden } from './leden.js';
-import { maakBriefing } from './briefinginhoud.js';
+import { maakBriefing, veiligheidsOverzicht } from './briefinginhoud.js';
 import { ontbrekendNoodplan } from './locatieformaat.js';
 import { deelDuikPdf } from './pdf.js';
 
 let briefingCfg = null;
-async function laadCfg() {
+export async function laadCfg() {
   if (!briefingCfg) {
     const r = await fetch('config/briefing.json');
     if (!r.ok) throw new Error('Kan config/briefing.json niet laden.');
@@ -183,6 +183,8 @@ export async function toonNoodplan(scherm, app) {
   });
 
   const mist = locatie ? ontbrekendNoodplan(locatie) : [];
+  const check = Object.fromEntries(veiligheidsOverzicht(cfg, duik, locatie).punten.map((p) => [p.id, p]));
+  const plaats = (id) => (check[id] && check[id].waar) || loc[id] || '';
   voegToe(scherm,
     el('button', { class: 'link terug', onclick: () => app.ga('duik'), text: '‹ ' + duikTitel(duik) }),
     el('h2', { class: 'nood-titel', text: 'Noodplan' + (locatie ? ': ' + locatie.naam : '') }),
@@ -191,8 +193,9 @@ export async function toonNoodplan(scherm, app) {
     contacten('Hulpnummers', loc.hulpnummers),
     tekst('Adres duikplaats (doorgeven aan hulpdiensten)', [loc.adres, loc.gps ? 'GPS: ' + loc.gps : ''].filter(Boolean).join('\n')),
     loc.toegangHulpdiensten ? tekst('Toegang hulpdiensten', loc.toegangHulpdiensten) : null,
-    tekst('Zuurstof', loc.zuurstof),
-    tekst('EHBO-koffer', loc.ehbo),
+    tekst('Zuurstof', plaats('zuurstof')),
+    tekst('EHBO-koffer', plaats('ehbo')),
+    plaats('aed') ? tekst('AED', plaats('aed')) : null,
     tekst('Telefoonbereik', loc.telefoonbereik),
     contacten('Dichtstbijzijnde ziekenhuis', loc.ziekenhuizen),
     contacten('Hyperbaar centrum (caisson)', loc.caissons),
